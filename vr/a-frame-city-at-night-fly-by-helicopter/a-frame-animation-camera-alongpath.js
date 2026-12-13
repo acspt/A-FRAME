@@ -1,67 +1,45 @@
-/******/ (function (modules) {
-  // webpackBootstrap
-  /******/ // The module cache
-  /******/ var installedModules = {};
+ (function (modules) {
+   var installedModules = {};
 
-  /******/ // The require function
-  /******/ function __webpack_require__(moduleId) {
-    /******/ // Check if module is in cache
-    /******/ if (installedModules[moduleId])
-      /******/ return installedModules[moduleId].exports;
+   function __webpack_require__(moduleId) {
+     if (installedModules[moduleId])
+       return installedModules[moduleId].exports;
 
-    /******/ // Create a new module (and put it into the cache)
-    /******/ var module = (installedModules[moduleId] = {
-      /******/ exports: {},
-      /******/ id: moduleId,
-      /******/ loaded: false,
-      /******/
+     var module = (installedModules[moduleId] = {
+       exports: {},
+       id: moduleId,
+       loaded: false,
     });
 
-    /******/ // Execute the module function
-    /******/ modules[moduleId].call(
+     modules[moduleId].call(
       module.exports,
       module,
       module.exports,
       __webpack_require__
     );
 
-    /******/ // Flag the module as loaded
-    /******/ module.loaded = true;
+     module.loaded = true;
 
-    /******/ // Return the exports of the module
-    /******/ return module.exports;
-    /******/
+     return module.exports;
   }
 
-  /******/ // expose the modules object (__webpack_modules__)
-  /******/ __webpack_require__.m = modules;
+   __webpack_require__.m = modules;
 
-  /******/ // expose the module cache
-  /******/ __webpack_require__.c = installedModules;
+   __webpack_require__.c = installedModules;
 
-  /******/ // __webpack_public_path__
-  /******/ __webpack_require__.p = "";
+   __webpack_require__.p = "";
 
-  /******/ // Load entry module and return exports
-  /******/ return __webpack_require__(0);
-  /******/
+   return __webpack_require__(0);
 })(
-  /************************************************************************/
-  /******/ [
-    /* 0 */
-    /***/ function (module, exports) {
+   [
+     function (module, exports) {
       if (typeof AFRAME === "undefined") {
         throw new Error(
           "Component attempted to register before AFRAME was available."
         );
       }
 
-      /**
-       * Alongpath component for A-Frame.
-       * Move Entities along a predefined Curve
-       */
       AFRAME.registerComponent("animation-alongpath", {
-        //dependencies: ['curve'],
 
         schema: {
           curve: { default: "" },
@@ -92,7 +70,6 @@
         },
 
         reset: function () {
-          // Reset to initial state
           this.interval = 0;
 
           this.el.removeState("endofpath");
@@ -110,54 +87,40 @@
             : null;
 
           if (curve) {
-            // Only update position if we didn't reach
-            // the end of the path
             if (!this.el.is("endofpath")) {
               this.interval = this.interval + timeDelta;
 
               var i = 0;
 
               if (this.interval - this.data.delay >= this.data.dur) {
-                // Time is up, we should be at the end of the path
                 i = 1;
               } else if (this.interval - this.data.delay < 0) {
               } else {
-                // Update path position based on timing
                 i = (this.interval - this.data.delay) / this.data.dur;
               }
 
               if (this.data.loop === false && i >= 1) {
-                // Set the end-position
                 this.el.setAttribute(
                   "position",
                   curve.points[curve.points.length - 1]
                 );
 
-                // We have reached the end of the path and are not going
-                // to loop back to the beginning therefore set final state
                 this.el.removeState("moveonpath");
                 this.el.addState("endofpath");
                 this.el.emit("movingended");
               } else if (this.data.loop === true && i >= 1) {
-                // We have reached the end of the path
-                // but we are looping through the curve,
-                // so restart here.
                 this.el.emit("movingended");
                 this.interval = this.data.delay;
               } else {
-                // We are starting to move or somewhere in the middle of the path…
                 if (!this.el.is("moveonpath")) {
                   this.el.addState("moveonpath");
                   this.el.emit("movingstarted");
                 }
 
-                // …updating position
                 var p = curve.getPoint(i);
                 this.el.setAttribute("position", p);
               }
 
-              // Update Rotation of Entity
-              // Based on http://jsfiddle.net/qGPTT/133/
               if (this.data.rotate === true) {
                 var tangent = curve.getTangent(i).normalize();
                 var up = new THREE.Vector3(0, 1, 0);
@@ -177,7 +140,6 @@
                 
               }
 
-              // Check for Active-Triggers
               if (this.triggers && this.triggers.length > 0) {
                 this.updateActiveTrigger();
               }
@@ -207,7 +169,6 @@
                   this.el.object3D.position
                 ) <= this.data.triggerRadius
               ) {
-                // If this element is not the active trigger, activate it - and if necessary deactivate other triggers.
                 if (
                   this.activeTrigger &&
                   this.activeTrigger != this.triggers[i]
@@ -226,7 +187,6 @@
 
                 break;
               } else {
-                // If this Element was the active trigger, deactivate it
                 if (
                   this.activeTrigger &&
                   this.activeTrigger == this.triggers[i]
@@ -241,8 +201,6 @@
         },
       });
 
-      /***/
     },
-    /******/
   ]
 );

@@ -19,13 +19,11 @@
         />
       </a-assets>
 
-      <!-- Componente do Ambiente Virtual -->
       <a-entity
         environment="preset: goldmine; dressing: none; playArea: 1;"
         shadow="receive: true"
       ></a-entity>
 
-      <!-- Modelo 3D Casa -->
       <a-gltf-model
         src="#casa"
         position="0 2.7 10"
@@ -33,7 +31,6 @@
         shadow="cast: true"
       ></a-gltf-model>
 
-      <!-- Hit-Box -->
       <a-box
         id="hit"
         position="0 0 7"
@@ -43,7 +40,6 @@
         event-set__mouseleave="_target:#object; opacity: 0"
       ></a-box>
 
-      <!--Objeto -->
       <a-box
         id="object"
         src="#cubo"
@@ -53,7 +49,6 @@
         animation="property: rotation; to: 0 360 360; loop: true; easing: linear; dur: 10000"
       ></a-box>
 
-      <!-- Luz -->
       <a-entity
         id="luz"
         light="type: point;
@@ -62,14 +57,12 @@
         position="2 1.77217 9"
       ></a-entity>
 
-      <!-- Texto -->
       <a-text
         position="1 1 -2"
         value="Olha... Atras de ti!"
         align="center"
       ></a-text>
 
-      <!-- Camâra e Cursor -->
       <a-camera wasd-controls="enabled: false;" position="1 1 0">
         <a-cursor></a-cursor>
       </a-camera>

@@ -1,4 +1,3 @@
-/* global AFRAME */
 AFRAME.registerShader('background-gradient', {
   schema: {
     colorTop: { type: 'color', default: '#37383c', is: 'uniform' },

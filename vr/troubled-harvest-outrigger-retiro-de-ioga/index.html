@@ -17,12 +17,10 @@
   </head>
   <body>
     <a-scene>
-      <!-- Ambiente Natural -->
       <a-entity
         environment="preset: tron; groundColor: #4CAF50; groundColor2: #8B4513; skyColor: #87CEEB; lightPosition: { x: 0.2, y: 1, z: -0.2 }"
       ></a-entity>
 
-      <!-- Luzes -->
       <a-light type="ambient" color="#FFFFFF" intensity="0.7"></a-light>
       <a-light
         type="directional"
@@ -43,7 +41,6 @@
         position="0 1 -1"
       ></a-light>
 
-      <!-- Tapete de Ioga -->
       <a-plane
         id="tapeteIoga"
         position="0 -0.5 0"
@@ -54,7 +51,6 @@
         sound="src: #somTapete; on: click"
       ></a-plane>
 
-      <!-- Velas -->
       <a-cylinder
         position="1 0.65 -3"
         radius="0.05"
@@ -80,7 +76,6 @@
         color="#FFF6E9"
       ></a-cylinder>
 
-      <!-- Tochas -->
       <a-entity position="2.75 0 2.75">
         <a-cylinder
           radius="0.1"
@@ -146,7 +141,6 @@
         ></a-cone>
       </a-entity>
 
-      <!-- Mesa de Comida e Bebida -->
       <a-box
         position="0 0.25 -3.05"
         depth="2"
@@ -183,7 +177,6 @@
         color="#8B4513"
       ></a-box>
 
-      <!-- Itens na Mesa -->
       <a-sphere
         position="0 0.7 -3"
         radius="0.2"
@@ -224,7 +217,6 @@
       ></a-cone>
       <a-sphere position="0.50 0.65 -4" radius="0.1" color="F5F7F8"></a-sphere>
 
-      <!-- Texto -->
       <a-text
         value="Espaco de Ioga tranquilo com lanche"
         position="0 2 -3"
@@ -232,7 +224,7 @@
         color="#FFFFFF"
       ></a-text>
 
-      <!-- Textura 360º -->sa
+      sa
       <a-assets>
         <video id="skyTexture" width="1920" height="1080" alt="skyTexture">
           <source
@@ -251,7 +243,6 @@
       </a-assets>
       <a-sky src="#skyTexture"></a-sky>
 
-      <!-- Som -->
       <a-sound
         src="#backgroundSound"
         autoplay="true"
@@ -265,7 +256,6 @@
         position="0 5"
       ></a-sound>
 
-      <!-- Interação de Proximidade -->
       <a-entity
         id="rig"
         position="0 1.6 -3"

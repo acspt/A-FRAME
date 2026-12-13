@@ -27,15 +27,12 @@
         });
 
         function playAudio() {
-            // Create an oscillator node
             const oscillator = audioContext.createOscillator();
             oscillator.type = 'sine';
             oscillator.frequency.value = 440;
 
-            // Connect the oscillator to the audio context's output
             oscillator.connect(audioContext.destination);
 
-            // Start the oscillator
             oscillator.start();
         }
     </script>

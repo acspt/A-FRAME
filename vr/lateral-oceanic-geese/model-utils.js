@@ -1,4 +1,3 @@
-/* global AFRAME, THREE */
 
 AFRAME.registerComponent('lightmap', {
   schema: {

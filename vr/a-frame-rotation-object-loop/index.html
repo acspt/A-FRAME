@@ -7,7 +7,6 @@
   </head>
   <body>
     <a-scene>
-      <!-- Door entity with animation component for smooth rotation -->
       <a-box
         id="door"
         position="0 0 -4"
@@ -19,9 +18,7 @@
      animation="property: rotation; to: 0 360 0; loop: true; dur: 10000; easing: linear;"  >
       </a-box>
 
-      <!-- Invisible plane for detecting clicks to toggle door state -->
     
-      <!-- Camera with cursor for interaction -->
       <a-camera>
         <a-cursor></a-cursor>
       </a-camera>

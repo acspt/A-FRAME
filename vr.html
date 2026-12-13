@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VR</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="topo"><a href="index.html">A-FRAME</a> / VR</nav>
+      <h1>🍉 VR</h1>
+
+      <h2>Vamos explorar montes de exemplos</h2>
+      <ol>
+        <li><a href="https://stemkoski.github.io/A-Frame-Examples/">https://stemkoski.github.io/A-Frame-Examples/</a></li>
+        <li><a href="https://aframe.io/aframe/examples/">https://aframe.io/aframe/examples/</a></li>
+        <li><a href="https://acspt.github.io/A-FRAME/aframe-course-jorge-cardoso/">https://acspt.github.io/A-FRAME/aframe-course-jorge-cardoso/</a></li>
+      </ol>
+
+      <h2>Exemplos, um a um</h2>
+      <p>Em cada exemplo, o botão <strong>ℹ️ Bibliotecas</strong> (canto inferior esquerdo) mostra as bibliotecas usadas nessa página, com o link para cada uma.</p>
+
+      <ol>
+        <li>
+          <p>Como trabalhar com glTF (Graphics Library Transmission Format)?</p>
+          <p>É um formato de ficheiro normalizado para cenas e modelos tridimensionais.</p>
+          <p>Vamos aproveitar e ver o resultado em <a href="vr/aframe-vr-gltf/index.html">https://acspt.github.io/A-FRAME/vr/aframe-vr-gltf/</a></p>
+          <p>Mais sobre esta funcionalidade em <a href="https://aframe.io/docs/1.8.0/components/gltf-model.html">https://aframe.io/docs/1.8.0/components/gltf-model.html</a></p>
+        </li>
+        <li>
+          <p>E glTF animado?</p>
+          <p>Vamos aproveitar e ver o resultado em <a href="vr/a-frame--animate-city-at-night---3d-model-animation/index.html">https://acspt.github.io/A-FRAME/vr/a-frame--animate-city-at-night---3d-model-animation/</a></p>
+        </li>
+        <li>
+          <p>Capturar eventos do cursor?</p>
+          <p><a href="vr/a-frame-events-basic/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-events-basic/</a></p>
+        </li>
+        <li>
+          <p>Speech to text as command?</p>
+          <p><a href="vr/speech-command-image-gallery/index.html">https://acspt.github.io/A-FRAME/vr/speech-command-image-gallery/</a> (biblioteca <a href="https://github.com/TalAter/annyang">annyang</a>, que usa a Web Speech API do browser: só funciona bem no Chrome e no Edge e envia o áudio para servidores)</p>
+          <p>Esta galeria usa só duas bibliotecas: o <a href="https://aframe.io">A-Frame</a> e o annyang. Os efeitos ao passar o cursor usam o componente <code>animation</code>, que já vem no A-Frame.</p>
+          <p>E podemos usar outras bibliotecas:</p>
+          <ul>
+            <li><a href="https://ccoreilly.github.io/vosk-browser/">Vosk</a> (vosk-browser): o reconhecimento corre no próprio browser, sem enviar o áudio para servidores, e funciona em qualquer browser moderno. Ver a mesma galeria com Vosk: <a href="vr/vosk-speech-image-gallery/index.html">https://acspt.github.io/A-FRAME/vr/vosk-speech-image-gallery/</a> … E QUE MUITO BEM FUNCIONA!</li>
+            <li><a href="https://huggingface.co/docs/transformers.js">Whisper com transformers.js</a>: mais preciso em texto livre, mas pesado e lento para comandos.</li>
+          </ul>
+        </li>
+        <li>
+          <p>Experimentar física, trabalhar com objetos físicos</p>
+          <p><a href="vr/a-frame-objetos-fisitos/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-objetos-fisitos/</a></p>
+          <p><a href="vr/a-frame-static-and-dynamic-objets/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-static-and-dynamic-objets/</a></p>
+          <p><a href="vr/a-frame-physics-entities-balls-fall-from-the-sky/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-physics-entities-balls-fall-from-the-sky/</a></p>
+        </li>
+        <li>
+          <p>Door: open and close</p>
+          <p><a href="vr/a-frame-open-door-close-door/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-open-door-close-door/</a></p>
+        </li>
+        <li>
+          <p>Rotação?</p>
+          <p><a href="vr/a-frame-rotation-object-loop/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-rotation-object-loop/</a></p>
+        </li>
+        <li>
+          <p>Câmara?</p>
+          <ol>
+            <li>Quando o utilizador olha para baixo (ver a rotação da câmara…), o utilizador move-se<br />
+              <a href="vr/a-frame-move-when-look-down/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-move-when-look-down/</a></li>
+            <li>Movimento entre checkpoints?<br />
+              <a href="vr/a-frame-checkpoints/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-checkpoints/</a></li>
+            <li>Movimento da câmara?<br />
+              <a href="vr/a-aframe-moving-camera/index.html">https://acspt.github.io/A-FRAME/vr/a-aframe-moving-camera/</a></li>
+          </ol>
+        </li>
+        <li>
+          <p>Vídeo</p>
+          <p><a href="https://aframe.io/aframe/examples/test/video/">https://aframe.io/aframe/examples/test/video/</a></p>
+        </li>
+        <li>
+          <p>Vídeo imersivo</p>
+          <p><a href="https://github.com/oscarmarinmiro/aframe-immersive-video?tab=readme-ov-file">https://github.com/oscarmarinmiro/aframe-immersive-video</a></p>
+          <p><a href="https://ada.is/webvr/360.html">https://ada.is/webvr/360.html</a> (CTRL + U para ver o source)</p>
+        </li>
+        <li>
+          <p>Som</p>
+          <p><a href="https://codepen.io/mnebeling/pen/dyMPLRN">https://codepen.io/mnebeling/pen/dyMPLRN</a></p>
+          <p><a href="https://aframe.io/docs/1.8.0/primitives/a-sound.html">https://aframe.io/docs/1.8.0/primitives/a-sound.html</a></p>
+          <p><a href="https://aframe.io/docs/1.8.0/components/sound.html">https://aframe.io/docs/1.8.0/components/sound.html</a></p>
+        </li>
+        <li>
+          <p>Multiutilizador</p>
+          <p><a href="https://github.com/networked-aframe/networked-aframe?tab=readme-ov-file">https://github.com/networked-aframe/networked-aframe</a></p>
+        </li>
+        <li>
+          <p>Texturas</p>
+          <p><a href="vr/a-frame-textures-all/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-textures-all/</a></p>
+          <p><a href="vr/a-frame-textures-plane/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-textures-plane/</a></p>
+          <p><a href="vr/a-frame-textures-repeat/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-textures-repeat/</a></p>
+        </li>
+        <li>
+          <p>Colisões</p>
+          <ol>
+            <li>Entre objetos<br />
+              <a href="vr/a-frame-collisions-between-objects/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-collisions-between-objects/</a><br />
+              <a href="vr/a-frame-collide-with-wall/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-collide-with-wall/</a></li>
+            <li>Entre a câmara e os objetos?<br />
+              <a href="vr/a-frame-collision-between-camera-and-objects/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-collision-between-camera-and-objects/</a></li>
+            <li>Entre a câmara e os objetos? E não passa!<br />
+              <a href="vr/a-frame-collision-between-camera-and-objets-----no-move/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-collision-between-camera-and-objets-----no-move/</a></li>
+            <li>…e drag &amp; drop<br />
+              <a href="vr/a-frame-collision-objects-with-drag-and-drop/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-collision-objects-with-drag-and-drop/</a></li>
+          </ol>
+        </li>
+        <li>
+          <p>Ilha e oceano?</p>
+          <p><a href="vr/a-frame-island-ocean/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-island-ocean/</a></p>
+        </li>
+        <li>
+          <p>Navmesh</p>
+          <p><a href="https://github.com/donmccurdy/aframe-inspector-plugin-recast">https://github.com/donmccurdy/aframe-inspector-plugin-recast</a></p>
+        </li>
+        <li>
+          <p>Movimento do objeto?</p>
+          <ol>
+            <li>Baseado na posição e rotação atual?<br />
+              <a href="vr/a-frame-moving-based--current-position-and-rotation/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-moving-based--current-position-and-rotation/</a></li>
+          </ol>
+        </li>
+        <li>
+          <p>Cenas</p>
+          <ol>
+            <li>Saltar entre as cenas? Cuidado… o A-FRAME não suporta múltiplas cenas!<br />
+              <a href="vr/a-frame-switch-diferentes-scenes-/index.html">https://acspt.github.io/A-FRAME/vr/a-frame-switch-diferentes-scenes-/</a></li>
+          </ol>
+        </li>
+        <li>
+          <p>Orbit?</p>
+          <ol>
+            <li>Rodar sobre um ponto?<br />
+              <a href="vr/aframe-orbit-controls/index.html">https://acspt.github.io/A-FRAME/vr/aframe-orbit-controls/</a> (componente <a href="https://github.com/supermedium/superframe/tree/master/components/orbit-controls">aframe-orbit-controls</a>)</li>
+          </ol>
+        </li>
+        <li>
+          <p>Componentes?</p>
+          <ol>
+            <li><a href="https://github.com/omgitsraven/aframe-room-component"><strong>aframe-room-component</strong></a><br />
+              <a href="https://github.com/omgitsraven/aframe-room-component?tab=readme-ov-file">https://github.com/omgitsraven/aframe-room-component</a></li>
+          </ol>
+        </li>
+        <li>
+          <p>Bolas a cair sobre um plano?</p>
+          <p>Artigo <a href="https://kellylougheed.medium.com/make-a-webvr-ball-pit-with-a-frame-physics-bce2d40557d7">https://kellylougheed.medium.com/make-a-webvr-ball-pit-with-a-frame-physics-bce2d40557d7</a></p>
+        </li>
+        <li>
+          <p>Criar objetos dinamicamente? … com javascript</p>
+          <p>Run <a href="vr/art-and-more-spheres/index.html">https://acspt.github.io/A-FRAME/vr/art-and-more-spheres/</a></p>
+        </li>
+      </ol>
+
+      <a class="card" href="mais-exemplos-vr.html">
+        <strong>Mais exemplos de VR?</strong>
+        <span>Primeiros passos, cursor e eventos, câmara, modelos 3D, física, som, vídeo e trabalhos de alunos.</span>
+      </a>
+    </main>
+  </body>
+</html>

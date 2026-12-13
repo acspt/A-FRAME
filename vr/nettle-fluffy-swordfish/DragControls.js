@@ -1,8 +1,3 @@
-/*
- * @author zz85 / https://github.com/zz85
- * @author mrdoob / http://mrdoob.com
- * Running this will allow you to drag three.js objects around the screen.
- */
 
 THREE.DragControls = function ( _objects, _camera, _domElement ) {
 
@@ -22,7 +17,6 @@ THREE.DragControls = function ( _objects, _camera, _domElement ) {
 
 	var _selected = null, _hovered = null;
 
-	//
 
 	var scope = this;
 
@@ -239,7 +233,6 @@ THREE.DragControls = function ( _objects, _camera, _domElement ) {
 
 	activate();
 
-	// API
 
 	this.enabled = true;
 
@@ -247,7 +240,6 @@ THREE.DragControls = function ( _objects, _camera, _domElement ) {
 	this.deactivate = deactivate;
 	this.dispose = dispose;
 
-	// Backward compatibility
 
 	this.setObjects = function () {
 

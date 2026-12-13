@@ -8,9 +8,6 @@
   </head>
   <body>
     <a-scene>
-      <!-- Câmara com um cursor no centro do ecrã.
-           O cursor só deteta os objetos com a classe "clickable".
-           fuse: olhar fixamente 1,5 segundos para um objeto conta como um clique. -->
       <a-entity id="camera" camera look-controls position="0 1.6 0">
         <a-cursor
           color="red"
@@ -20,7 +17,6 @@
         ></a-cursor>
       </a-entity>
 
-      <!-- Objetos que rodam enquanto o cursor está em cima deles (componente rotate-on-gaze) -->
       <a-box id="box"
         class="clickable"
         rotate-on-gaze
@@ -38,7 +34,6 @@
         radius="1.25"
         color="#EF2D5E"
       ></a-sphere>
-      <!-- speed: velocidade de rotação em radianos por segundo (por omissão 1.5) -->
       <a-cylinder id="cylinder"
         class="clickable"
         rotate-on-gaze="speed: 3"
@@ -49,11 +44,9 @@
         color="#FFC65D"
       ></a-cylinder>
 
-      <!-- Luzes -->
       <a-light type="ambient" color="#445451"></a-light>
       <a-light type="point" position="2 4 4" intensity="0.4"></a-light>
 
-      <!-- Chão -->
       <a-plane
         position="0 0 -4"
         rotation="-90 0 0"
@@ -63,7 +56,6 @@
       ></a-plane>
     </a-scene>
 
-    <!-- código do projeto (componente rotate-on-gaze), no fim da página -->
     <script src="scripts.js"></script>
   </body>
 </html>

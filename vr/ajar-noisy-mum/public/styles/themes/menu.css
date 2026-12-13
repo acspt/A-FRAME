@@ -1,9 +1,3 @@
-/******************************************************************************
-TIP: Menu theme displays your links with images from settings.json
-
-Edit / copy or create your own CSS file in public/styles/themes
-Select your chosen CSS by adding the theme name (e.g. menu) in settings.json
-******************************************************************************/
 
 :root {
   --color-bg: var(--glitch-blue-light);

@@ -1,70 +1,46 @@
-/*
- * aframe-curve-component 0.1.3 (protyze, licença GPL): https://github.com/protyze/aframe-curve-component
- * Cópia com correções para o A-Frame 1.x (as linhas alteradas têm o comentário "corrigido"):
- * getWorldPosition com Vector3 de destino, sem getOrCreateObject3D, BufferGeometry em vez de
- * Geometry e valores por defeito vec3 como objetos.
- */
-/******/ (function(modules) { // webpackBootstrap
-/******/ 	// The module cache
-/******/ 	var installedModules = {};
+ (function(modules) {
+ 	var installedModules = {};
 
-/******/ 	// The require function
-/******/ 	function __webpack_require__(moduleId) {
+ 	function __webpack_require__(moduleId) {
 
-/******/ 		// Check if module is in cache
-/******/ 		if(installedModules[moduleId])
-/******/ 			return installedModules[moduleId].exports;
+ 		if(installedModules[moduleId])
+ 			return installedModules[moduleId].exports;
 
-/******/ 		// Create a new module (and put it into the cache)
-/******/ 		var module = installedModules[moduleId] = {
-/******/ 			exports: {},
-/******/ 			id: moduleId,
-/******/ 			loaded: false
-/******/ 		};
+ 		var module = installedModules[moduleId] = {
+ 			exports: {},
+ 			id: moduleId,
+ 			loaded: false
+ 		};
 
-/******/ 		// Execute the module function
-/******/ 		modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
+ 		modules[moduleId].call(module.exports, module, module.exports, __webpack_require__);
 
-/******/ 		// Flag the module as loaded
-/******/ 		module.loaded = true;
+ 		module.loaded = true;
 
-/******/ 		// Return the exports of the module
-/******/ 		return module.exports;
-/******/ 	}
+ 		return module.exports;
+ 	}
 
 
-/******/ 	// expose the modules object (__webpack_modules__)
-/******/ 	__webpack_require__.m = modules;
+ 	__webpack_require__.m = modules;
 
-/******/ 	// expose the module cache
-/******/ 	__webpack_require__.c = installedModules;
+ 	__webpack_require__.c = installedModules;
 
-/******/ 	// __webpack_public_path__
-/******/ 	__webpack_require__.p = "";
+ 	__webpack_require__.p = "";
 
-/******/ 	// Load entry module and return exports
-/******/ 	return __webpack_require__(0);
-/******/ })
-/************************************************************************/
-/******/ ([
-/* 0 */
-/***/ (function(module, exports) {
+ 	return __webpack_require__(0);
+ })
+ ([
+ (function(module, exports) {
 
-	/* global AFRAME */
 
 	if (typeof AFRAME === 'undefined') {
 	    throw new Error('Component attempted to register before AFRAME was available.');
 	}
 
-	/**
-	 * Curve component for A-Frame to deal with spline curves
-	 */
 	var zAxis = new THREE.Vector3(0, 0, 1);
 	var degToRad = THREE.Math.degToRad;
 
 	AFRAME.registerComponent('curve-point', {
 
-	    //dependencies: ['position'],
 
 	    schema: {},
 
@@ -83,7 +59,6 @@
 
 	AFRAME.registerComponent('curve', {
 
-	    //dependencies: ['curve-point'],
 
 	    schema: {
 	        type: {
@@ -112,32 +87,26 @@
 	            console.warn("At least 2 curve-points needed to draw a curve");
 	            this.curve = null;
 	        } else {
-	            // Get Array of Positions from Curve-Points
 	            var pointsArray = this.points.map(function (point) {
 
 	                if (point.x !== undefined && point.y !== undefined && point.z !== undefined) {
 	                    return point;
 	                }
 
-	                // corrigido: o three.js exige um Vector3 de destino
 	                return point.object3D.getWorldPosition(new THREE.Vector3());
 	            });
 
-	            // Update the Curve if either the Curve-Points or other Properties changed
 	            if (!AFRAME.utils.deepEqual(pointsArray, this.pathPoints) || (oldData !== 'CustomEvent' && !AFRAME.utils.deepEqual(this.data, oldData))) {
 	                this.curve = null;
 
 	                this.pathPoints = pointsArray;
 
-	                // TODO: Make other Curve-Types work
-	                //this.threeConstructor = THREE[this.data.type + 'Curve3'];
 	                this.threeConstructor = THREE['CatmullRomCurve3'];
 
 	                if (!this.threeConstructor) {
 	                    throw new Error('No Three constructor of type (case sensitive): ' + this.data.type + 'Curve3');
 	                }
 
-	                // Create Curve
 	                this.curve = new this.threeConstructor(this.pathPoints);
 	                this.curve.closed = this.data.closed;
 
@@ -209,7 +178,6 @@
 
 	AFRAME.registerComponent('draw-curve', {
 
-	    //dependencies: ['curve', 'material'],
 
 	    schema: {
 	        curve: {type: 'selector'}
@@ -225,14 +193,12 @@
 	        }
 
 	        if (this.curve && this.curve.curve) {
-	            // corrigido: getOrCreateObject3D foi descontinuado
 	            var mesh = this.el.getObject3D('mesh');
 
 	            var lineMaterial = mesh && mesh.material ? mesh.material : new THREE.LineBasicMaterial({
 	                color: "#ff0000"
 	            });
 
-	            // corrigido: a classe Geometry foi removida do three.js (r125); usa-se BufferGeometry
 	            var lineGeometry = new THREE.BufferGeometry().setFromPoints(this.curve.curve.getPoints(this.curve.curve.points.length * 10));
 
 	            this.el.setObject3D('mesh', new THREE.Line(lineGeometry, lineMaterial));
@@ -248,7 +214,6 @@
 
 	AFRAME.registerComponent('clone-along-curve', {
 
-	    //dependencies: ['curve'],
 
 	    schema: {
 	        curve: {type: 'selector'},
@@ -282,7 +247,6 @@
 	            var start = 0;
 	            var counter = start;
 
-	            // corrigido: getOrCreateObject3D foi descontinuado
 	            var cloneMesh = new THREE.Group();
 	            this.el.setObject3D('clones', cloneMesh);
 
@@ -345,5 +309,5 @@
 	});
 
 
-/***/ })
-/******/ ]);
+ })
+ ]);

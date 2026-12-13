@@ -1,5 +1,3 @@
-/* jshint esversion: 9 */
-/* global THREE, AFRAME */
 (function() {
   "use strict";
   const direction = new THREE.Vector3();
@@ -40,15 +38,12 @@
         });
         if (elVisible) {
           
-          // Cancel the ar-hit-test behaviours
           this.el.components['ar-hit-test'].hitTest = null;
           this.el.components['ar-hit-test'].bboxMesh.visible = false;
           
-          // Emit click on the element for events
           const details = this.el.components.raycaster.getIntersection(el);
           el.emit('click', details);
           
-          // Don't go to the next element
           break;
         }
       }

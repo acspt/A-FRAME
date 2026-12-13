@@ -1,6 +1,4 @@
-// Código do projeto que estava dentro de index.html (passou para este ficheiro).
 
-// ---- bloco 1 (antes no <body>) ----
 const guia = document.querySelector("#guia");
 const destino = document.querySelector("#destino");
 
@@ -20,24 +18,20 @@ guia.addEventListener('mouseenter', () => {
 });
       
 
-// ---- bloco 2 (antes no <body>) ----
 AFRAME.registerComponent("cursor-listener", {
   init: function () {
     const el = this.el;
     el.addEventListener("mouseenter", function () {
-      // Exibe a charada quando o cursor aponta para o objeto principal
       document
         .querySelector("#charada a-text")
         .setAttribute("visible", true);
     });
     el.addEventListener("mouseleave", function () {
-      // Oculta a charada quando o cursor sai do objeto principal
       document
         .querySelector("#charada a-text")
         .setAttribute("visible", false);
     });
     el.addEventListener("mouseenter", function () {
-      // Verifica se o objeto clicado é uma resposta
       if (el.id.startsWith("resposta")) {
         if (el.id === "resposta1") {
           document
@@ -58,7 +52,6 @@ AFRAME.registerComponent("cursor-listener", {
 });
       
 
-// ---- bloco 3 (antes no <body>) ----
   
 const guiatalk = document.querySelector('#guiatalk');
 
@@ -78,12 +71,10 @@ function verificarProximidade4() {
     } 
 }
 
-// Verifica a proximidade a cada quadro (frame)
 setInterval(verificarProximidade4, 100); 
       
 
 
-// ---- bloco 4 (antes no <body>) ----
 const meuObjeto = document.querySelector("#anima");
 let subindo = true;
 let angulo = 0;
@@ -109,7 +100,6 @@ atualizarAnimacao();
 
       
 
-// ---- bloco 5 (antes no <body>) ----
 const meuObjeto3 = document.querySelector("#guia");
 let subindo3 = true;
 let angulo3 = 0;
@@ -135,7 +125,6 @@ atualizarAnimacao3();
 
       
 
-// ---- bloco 6 (antes no <body>) ----
 const meuObjeto2 = document.querySelector("#anima2");
 let subindo2 = true;
 let angulo2 = 0;
@@ -159,11 +148,9 @@ function atualizarAnimacao2() {
 atualizarAnimacao2();
       
 
-// ---- bloco 7 (antes no <body>) ----
 const sensor = document.querySelector('#sensor');
 const talk = document.querySelector('#talk');
 
-// Distância de proximidade (ajuste conforme necessário)
 const distanciaProximidade = 2;
 
 function verificarProximidade() {
@@ -171,7 +158,7 @@ function verificarProximidade() {
     const distancia = camera.object3D.position.distanceTo(sensor.object3D.position);
 
     if (distancia <= distanciaProximidade) {
-        talk.setAttribute('visible', true); // Exibe o texto
+        talk.setAttribute('visible', true);
         setTimeout(() => {
             talk.setAttribute('value', 'Se olhares para o quadro no teu lado direito tens uma charada. \n Se acertares vais poder ter acesso aos videos 360!\n Boa Sorte! ');
  
@@ -180,20 +167,17 @@ function verificarProximidade() {
       
 
     } else {
-        talk.setAttribute('visible', false); // Esconde o texto
+        talk.setAttribute('visible', false);
     }
 }
 
-// Verifica a proximidade a cada quadro (frame)
-setInterval(verificarProximidade, 100); // Ajuste o intervalo conforme necessário
+setInterval(verificarProximidade, 100);
       
 
 
-// ---- bloco 8 (antes no <body>) ----
 const sensor2 = document.querySelector('#sensor2');
 const talk2 = document.querySelector('#talk2');
 
-// Distância de proximidade (ajuste conforme necessário)
 const distanciaProximidade2 = 2;
 
 function verificarProximidade2() {
@@ -201,7 +185,7 @@ function verificarProximidade2() {
     const distancia2 = camera2.object3D.position.distanceTo(sensor2.object3D.position);
 
     if (distancia2 <= distanciaProximidade2) {
-        talk2.setAttribute('visible', true); // Exibe o texto
+        talk2.setAttribute('visible', true);
         setTimeout(() => {
             talk2.setAttribute('value', 'Carrega no botao para validar o acesso aos videos \n A tua esquerda vao aparecer dois videos 360 \n Para saires do video, da um clique');
 
@@ -210,16 +194,14 @@ function verificarProximidade2() {
 
 
     } else {
-        talk2.setAttribute('visible', false); // Esconde o texto
+        talk2.setAttribute('visible', false);
     }
 }
 
-// Verifica a proximidade a cada quadro (frame)
-setInterval(verificarProximidade2, 100); // Ajuste o intervalo conforme necessário
+setInterval(verificarProximidade2, 100);
 
 
 
-// ---- bloco 9 (antes no <body>) ----
 const minhaCaixa = document.querySelector('#minha-caixa');
 const acertouTexto = document.querySelector('#acertou');
 const val = document.querySelector('#val');
@@ -244,7 +226,6 @@ minhaCaixa.addEventListener('mouseenter', () => {
 });
         
 
-// ---- bloco 10 (antes no <body>) ----
 document.querySelector(".camera").setAttribute("move-camera", "");
   
 
@@ -256,33 +237,26 @@ document.querySelector(".camera").setAttribute("move-camera", "");
     this.direction = new THREE.Vector3();
   },
   tick: function () {
-    // Get the camera's world direction
     this.el.object3D.getWorldDirection(this.direction);
 
-    // Check if the camera is looking downward (rotation around X-axis)
     let angle = radians_to_degrees(this.el.object3D.rotation.x);
     if (angle < -10) {
-      // Update the camera's position along the desired axes (e.g., X and Z)
       this.el.object3D.position.x += this.direction.x * this.data.speed;
       this.el.object3D.position.z += this.direction.z * this.data.speed;
     }
 
-    // Optional: Log the camera's rotation in degrees
     console.log(angle);
   },
 });
 
 function radians_to_degrees(radians) {
-  // Store the value of pi.
   var pi = Math.PI;
-  // Multiply radians by 180 divided by pi to convert to degrees.
   return radians * (180 / pi);
 }
 
 
     
 
-// ---- bloco 11 (antes no <body>) ----
 const linkEl = document.querySelector('#meu-link');
 
 linkEl.addEventListener('mouseenter', () => {
@@ -290,7 +264,6 @@ linkEl.addEventListener('mouseenter', () => {
 });
       
 
-// ---- bloco 12 (antes no <body>) ----
 const linkEl2 = document.querySelector('#meu-link2');
 
 linkEl2.addEventListener('mouseenter', () => {

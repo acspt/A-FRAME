@@ -11,11 +11,9 @@ AFRAME.registerComponent('click-change-light', {
 
 
 
-// Obtendo a luz e o cubo que representam a luz
         const light = document.getElementById('toggleLight');
         const lightBox = document.getElementById('lightBox');
 
-        // Função para alternar a cor da luz entre preto e branco
         function toggleLightColor() {
           if (light.getAttribute('color') === '#000000') {
             light.setAttribute('color', '#FFFFFF');

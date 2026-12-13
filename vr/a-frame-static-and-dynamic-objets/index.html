@@ -1,12 +1,5 @@
 <!DOCTYPE html>
 
-<!-- Simple physics
-  Using aframe-physics-system.
-
-  The camera does not go though objects in the scene, and is "sustained"
-  by the plane acting as a floor. But if you go beyond the borders of the
-  plane, you fall down (you know, gravity...)
--->
 
 <html>
   <head>
@@ -17,26 +10,21 @@
   </head>
   <body>
     <a-scene physics="driver: ammo; debug: true; debugDrawMode: 1;">
-      <!-- Static floor -->
       <a-plane ammo-body="type: static" ammo-shape="type: box"
           position="0 0 -4" rotation="-90 0 0" width="8" height="20"
           color="yellow"></a-plane>
-      <!-- Static cylinder -->
       <a-cylinder ammo-body="type: static; emitCollisionEvents: true;"
           ammo-shape="type: cylinder"
           collision-wire="element: cam"
           position="0 1 -1" radius="1" height="3"
           color="orange"></a-cylinder>
-      <!-- Dynamic box -->
       <a-box ammo-body="type: dynamic" ammo-shape="type: box"
           position="0 4 -2" width="3" height="2" depth="1"
           color="red"></a-box>
-      <!-- Dynamic box -->
       <a-box ammo-body="type: dynamic" ammo-shape="type: box"
           position="2 10 0" width="1" height="1" depth="1"
           color="blue"></a-box>
 
-      <!-- Camera rig, with a cylynder to give an idea of its "size"-->
       <a-entity movement-controls="fly: false" position="0 0 5"
           geometry="primitive: cylinder; height: 2; radius: 0.8"
           material="color: green; wireframe: true"
@@ -46,7 +34,6 @@
 
     </a-scene>
 
-    <!-- código do projeto (componente collision-wire), no fim da página -->
     <script src="scripts.js"></script>
   </body>
 </html>

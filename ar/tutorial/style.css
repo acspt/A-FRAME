@@ -3,7 +3,6 @@ body {
   overflow: hidden;
 }
 
-/* Mostra a imagem completa da câmara em vez de a cortar (evita o efeito de zoom no telemóvel) */
 #arjs-video,
 .a-canvas {
   top: 0 !important;

@@ -1,9 +1,5 @@
 import { html } from "lighterhtml";
 
-/**
- * All of our SVG icons are in this object.
- * They map to the same values in the social.js array
- */
 
 export const SVGs = {
   glitch: html`<svg

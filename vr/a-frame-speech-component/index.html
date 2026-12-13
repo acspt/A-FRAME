@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>A-Frame Speech Component</title>
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-    <!-- Vosk (vosk-browser): reconhecimento de fala em inglês que corre no próprio browser -->
     <script src="https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js"></script>
     <style>
-      /* caixa de controlo da voz, no canto superior esquerdo */
       #voz {
         position: fixed; top: 10px; left: 10px; z-index: 10; max-width: 340px;
         padding: 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.6);
@@ -19,14 +17,12 @@
       #voz-estado.ok { color: #7CFC00; }
       #voz-estado.aviso { color: #ffd54f; }
       #voz-estado.erro { color: #ff8a80; }
-      /* lista dos comandos de voz, no canto superior direito */
       #comandos {
         position: fixed; top: 10px; right: 10px; z-index: 10;
         padding: 10px 14px; border-radius: 8px; background: rgba(0, 0, 0, 0.6);
         color: #fff; font: 14px Arial, sans-serif;
       }
       #comandos ul { margin: 6px 0 0; padding-left: 18px; }
-      /* explicação da biblioteca, no canto inferior esquerdo */
       #biblioteca {
         position: fixed; bottom: 10px; left: 10px; z-index: 10; max-width: 420px;
         padding: 10px 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.6);
@@ -37,13 +33,11 @@
     </style>
   </head>
   <body>
-    <!-- botão para ligar o microfone e linha de estado -->
     <div id="voz">
       <button id="voz-botao" type="button">🎤 Ativar voz</button>
       <div id="voz-estado">Carregue em "Ativar voz" e autorize o microfone.</div>
     </div>
 
-    <!-- comandos de voz -->
     <div id="comandos">
       <strong>Voice commands</strong>
       <ul>
@@ -53,7 +47,6 @@
       </ul>
     </div>
 
-    <!-- explicação da biblioteca de reconhecimento de fala -->
     <div id="biblioteca">
       <p><strong>Biblioteca: <a href="https://ccoreilly.github.io/vosk-browser/" target="_blank">Vosk</a> (vosk-browser)</strong></p>
       <p>O reconhecimento de fala corre no próprio browser (motor Kaldi em WebAssembly), sem enviar o áudio para servidores, e funciona em qualquer browser moderno. Usa o modelo de inglês <code>vosk-model-small-en-us-0.15</code> (41 MB, descarregado só da primeira vez) e uma gramática com as frases dos comandos, o que o torna mais preciso.</p>
@@ -61,18 +54,14 @@
     </div>
 
     <a-scene background="color: #ECECEC">
-      <!-- reconhecimento de fala com o Vosk; usa o modelo de inglês da galeria (41 MB, só é descarregado uma vez) -->
       <a-entity id="vosk" vosk-recognition="modelo: ../vosk-speech-image-gallery/model/vosk-model-small-en-us-0.15.tar.gz"></a-entity>
 
-      <!-- a caixa começa escondida: "open box" mostra-a, "close box" esconde-a, "box" alterna -->
       <a-box position="0 1.5 -3" rotation="0 45 0" width="1" height="1" depth="1" color="#4CC3D9" visible="false"
              voice-command__show="command: open box; keywords: show box, show the box, open the box; attribute: visible; value: true"
              voice-command__hide="command: close box; keywords: hide box, hide the box, close the box; attribute: visible; value: false"
              voice-command__toggle="command: box; type: toggle; attribute: visible"></a-box>
     </a-scene>
 
-    <!-- scripts do projeto, carregados no fim da página -->
-    <!-- componentes voice-command e vosk-recognition -->
     <script src="js/vosk-speech.js"></script>
   </body>
 </html>

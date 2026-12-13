@@ -106,9 +106,7 @@ module.exports = {
       let matches = text.matchAll(/:::imgexample (.+?)\s(.+)?/g);
       let filtered = text.substring(0);
       for (const match of matches) {
-        //console.log(`Found ${match[0]} ${match[1]}.`);
 
-        //console.log(encodeURIComponent("https://aframe-usj.glitch.me/examples/"+match[0]+".html"+match[1]))
         let id = match[1];
         let hash = match[2] ? match[2] : "";
         let relativeUrl = "examples/" + id + ".html" + hash;
@@ -126,7 +124,6 @@ module.exports = {
 
         filtered = filtered.replace(match[0], replace);
       }
-      //console.log(text);
       return filtered;
     }
   },

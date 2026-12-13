@@ -1,12 +1,3 @@
-/******************************************************************************
-TIP: Get started creating your own theme here
-
-- Set values for the main site variables for properties like fonts and colors
-- You can also add any style rules you like
-
-- Make sure you have `custom-theme` in settings.json theme property
-- (Update it if you changed the CSS file name)
-******************************************************************************/
 
 :root {
   --font-family: Arial, sans-serif;
@@ -18,4 +9,3 @@ TIP: Get started creating your own theme here
   --color-primary: blue;
 }
 
-/* Add your style rules! */

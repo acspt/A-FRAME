@@ -13,7 +13,6 @@
   </head>
   <body>
     <a-scene>
-      <!-- Camera -->
       <a-entity id="rig" movement-controls position="3 30.4 -10">
         <a-entity
           id="camera"
@@ -23,15 +22,11 @@
         ></a-entity>
       </a-entity>
 
-      <!-- Island - Made in MagicaVoxel.
-           Modelo island-hut do aframe-extras, na versão OBJ: o obj-model já vem no A-Frame
-           (o ply-model do original deixou de existir no aframe-extras). -->
       <a-entity
         scale="0.3 0.3 0.3"
         obj-model="obj: url(assets/island-hut.obj); mtl: url(assets/island-hut.mtl)"
       ></a-entity>
 
-      <!-- Ocean -->
       <a-ocean
         width="50"
         depth="50"
@@ -40,10 +35,8 @@
         position="0 3 0"
       ></a-ocean>
 
-      <!-- Sky -->
       <a-sky color="#AADDF0"></a-sky>
 
-      <!-- Lighting -->
       <a-light type="ambient" color="#ccc"></a-light>
       <a-light
         color="#ddf"

@@ -52,12 +52,10 @@ a.card span {
   color: #555;
 }
 
-/* Cartões com imagens de marcadores para imprimir ou abrir noutro ecrã */
 a.card.target {
   background: #fffbe6;
 }
 
-/* Cartões com duas versões (componentes/lista.html): v0 e v1 */
 div.card {
   margin: 12px 0;
   padding: 16px;
@@ -76,7 +74,6 @@ div.card span {
   color: #555;
 }
 
-/* Cada versão: o resumo do exemplo e, por baixo, o link visível */
 div.versao {
   margin-top: 8px;
   padding: 8px 10px;
@@ -92,11 +89,54 @@ div.versao p {
 div.versao a {
   color: #1a5fd0;
   font-size: 0.9em;
-  overflow-wrap: anywhere; /* os links compridos partem em vez de sair do cartão */
+  overflow-wrap: anywhere;
 }
 
 .note {
   margin-top: 24px;
   font-size: 0.9em;
   color: #666;
+}
+
+nav.topo {
+  margin-bottom: 16px;
+  font-size: 0.9em;
+}
+
+nav.topo a,
+main p a,
+main li a {
+  color: #1a5fd0;
+  overflow-wrap: anywhere;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #fffbe6;
+  border-left: 4px solid #f0c000;
+}
+
+.callout.codigo {
+  background: #eef4ff;
+  border-left-color: #1a5fd0;
+}
+
+main ol li,
+main ul li {
+  margin: 8px 0;
+}
+
+main img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+pre {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #282c34;
+  color: #f4f4f4;
+  overflow-x: auto;
 }

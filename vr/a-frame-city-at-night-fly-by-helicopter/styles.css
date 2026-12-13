@@ -5,13 +5,13 @@ body {
   align-items: center;
   height: 100vh;
   margin: 0;
-  background-color: #F00; /* Optional: Background color for better visibility */
+  background-color: #F00;
 }
 
 #start-screen {
   position: relative;
-  width: 300px; /* Adjust as needed */
-  height: 200px; /* Adjust as needed */
+  width: 300px;
+  height: 200px;
   border: 1px solid #ccc;
   display: flex;
   flex-direction: column;

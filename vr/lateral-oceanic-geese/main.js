@@ -1,5 +1,3 @@
-/* jshint esversion: 9 */
-/* global THREE, AFRAME */
 
 AFRAME.registerComponent("hide-on-hit-test-start", {
   init: function() {
@@ -152,7 +150,6 @@ AFRAME.registerComponent("ladder", {
       this.startingHandPosition.copy(activeHand.object3D.position);
       this.startingRigPosition.copy(this.cameraRig.object3D.position);
     } else {
-      // Turn on the navmesh if no hands on the ladder
       this.cameraRig.setAttribute('simple-navmesh-constraint', 'enabled', true);
     }
   },
@@ -162,7 +159,6 @@ AFRAME.registerComponent("ladder", {
     this.startingRigPosition.copy(this.cameraRig.object3D.position);
     this.ladderHands.unshift(activeHand);
     this.holdingLadder = true;
-    // Turn off the navmesh if holding the ladder
     this.cameraRig.setAttribute('simple-navmesh-constraint', 'enabled', false);
   },
   tick () {
@@ -188,7 +184,6 @@ window.addEventListener("DOMContentLoaded", function() {
   const cameraRig = document.getElementById("cameraRig");
   const building = document.getElementById("building");
 
-  // Once the building has loaded update the relfections
   building.addEventListener('object3dset', function () {
     if (this.components && this.components.reflection) this.components.reflection.needsVREnvironmentUpdate = true;
   }, {once: true});
@@ -227,18 +222,14 @@ window.addEventListener("DOMContentLoaded", function() {
     });
   }
 
-  // If the user taps on any buttons or interactive elements we may add then prevent
-  // Any WebXR select events from firing
   message.addEventListener("beforexrselect", e => {
     e.preventDefault();
   });
 
   sceneEl.addEventListener("enter-vr", function() {
     if (this.is("ar-mode")) {
-      // Entered AR
       message.textContent = "";
 
-      // Hit testing is available
       this.addEventListener(
         "ar-hit-test-start",
         function() {
@@ -247,7 +238,6 @@ window.addEventListener("DOMContentLoaded", function() {
         { once: true }
       );
 
-      // Has managed to start doing hit testing
       this.addEventListener(
         "ar-hit-test-achieved",
         function() {
@@ -256,11 +246,9 @@ window.addEventListener("DOMContentLoaded", function() {
         { once: true }
       );
 
-      // User has placed an object
       this.addEventListener(
         "ar-hit-test-select",
         function() {
-          // Object placed for the first time
           message.textContent = "Well done!";
         },
         { once: true }
@@ -273,7 +261,6 @@ window.addEventListener("DOMContentLoaded", function() {
   });
 });
 
-// Make the cheap windows look okay 
 AFRAME.registerComponent('window-replace', {
   schema: {
     default: ''

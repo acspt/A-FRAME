@@ -4,10 +4,8 @@
     <meta charset="utf-8" />
     <title>Proximity - 04 - Videos and teleportation</title>
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-    <!-- proximity-autoplay component and teleportation functions -->
     <script src="10-proximity-04-videos.js"></script>
     <style>
-      /* teleportation links, on top of the scene */
       #teleportLinks {
         position: fixed;
         top: 20px;
@@ -32,7 +30,6 @@
     </style>
   </head>
   <body>
-    <!-- teleportation links: each one moves the camera in front of a video -->
     <div id="teleportLinks">
       <a href="#" onclick="teleportar(0, this); return false;">Home</a>
       <a href="#" onclick="teleportar(1, this); return false;">2.23.21 17:23</a>
@@ -55,14 +52,9 @@
       <a href="#" onclick="teleportar(18, this); return false;">7.31.21 18:48</a>
     </div>
 
-    <!-- cursor rayOrigin: mouse: mouse clicks and screen taps become click events on the entities -->
-    <!-- raycaster objects: .botao: only the navigation buttons can be clicked -->
     <a-scene cursor="rayOrigin: mouse" raycaster="objects: .botao">
       <a-sky color="black"></a-sky>
 
-      <!-- videos: the original videos were hosted on Glitch and are no longer available, -->
-      <!-- so these are public sample videos (replace them with your own) -->
-      <!-- crossorigin="anonymous": needed to use videos from another website as textures -->
       <a-assets>
         <video id="video1" src="https://cdn.aframe.io/videos/bunny.mp4" crossorigin="anonymous" loop muted playsinline preload="metadata"></video>
         <video id="video2" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" crossorigin="anonymous" loop muted playsinline preload="metadata"></video>
@@ -84,7 +76,6 @@
         <video id="video18" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4" crossorigin="anonymous" loop muted playsinline preload="metadata"></video>
       </a-assets>
 
-      <!-- each video plays when the user is closer than 2 metres (proximity-autoplay) -->
       <a-video id="ecra1" src="#video1" position="0 1.5 -5" width="1.5" height="2" proximity-autoplay="distance: 2"></a-video>
       <a-video id="ecra2" src="#video2" position="3 1.5 -7" width="1.5" height="2" proximity-autoplay="distance: 2"></a-video>
       <a-video id="ecra3" src="#video3" position="-3 1.5 -8" width="1.5" height="2" proximity-autoplay="distance: 2"></a-video>
@@ -105,8 +96,6 @@
       <a-video id="ecra18" src="#video18" position="3 1.5 -4" width="1.5" height="2" proximity-autoplay="distance: 2"></a-video>
 
       <a-camera id="camera" position="0 1.6 0">
-        <!-- navigation buttons inside the camera: they move with it and are always visible at the bottom -->
-        <!-- navegar (10-proximity-04-videos.js): passo -1 goes to the previous video, passo 1 to the next one -->
         <a-entity
           class="botao"
           position="-0.32 -0.42 -1"

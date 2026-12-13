@@ -1,4 +1,3 @@
-// TODO: use template engine (https://github.com/eta-dev/eta)
 
 const fs = require("fs");
 var eta = require("eta");
@@ -26,8 +25,6 @@ const filelistTpl = fs.readFileSync("templates/filelist.eta.html", "utf-8");
 
 eta.templates.define('globalmenu', eta.compile(fs.readFileSync("templates/globalmenu.eta.html", "utf-8")))
 
-//console.log(scriptsEndBody);
-//console.log(scriptDisqus);
 
 module.exports = {
   makePageFrom: function(template, ...data) {

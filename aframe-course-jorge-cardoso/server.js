@@ -1,11 +1,8 @@
-// server.js
 
-// init project
 const express = require("express");
 const fs = require("fs");
 
 const app = express();
-//const markdownExtensions = require("./js/markdown-extensions");
 const pageComponents = require("./js/page-components");
 
 
@@ -14,16 +11,14 @@ app.use("/css", express.static("css"));
 app.use("/examples", express.static("examples"));
 app.use("/exercises", express.static("exercises"));
 
-// when index route accessed, send readme converted to html
 app.get("/", function(req, res) {
-  res.redirect("index.html"); //sendFile('index.html', {root: '.'});
+  res.redirect("index.html");
 });
 
 app.get("/listfiles.html", function(req, res) {
   var md = pageComponents.makePageFrom('filelist', fs.readdirSync("examples"),fs.readdirSync("exercises"));
    
   res.send(md);
-  //res.send(pageComponents.makeHead(converter) + converter.makeHtml(md) + pageComponents.makeFooter(converter));
 });
 
 app.get("/:name.:ext", function(req, res) {
@@ -37,7 +32,7 @@ app.get("/:name.:ext", function(req, res) {
     if (!fs.existsSync(filename)) {
       console.warn("File ", filename, " does not exist");
       res
-        .status(404) // HTTP status 404: NotFound
+        .status(404)
         .send("Not found");
       return;
     }
@@ -63,12 +58,10 @@ app.use("/viewsource", function(req, res) {
     if (err) {
       return console.log(err);
     }
-    //res.send(pageComponents.makePage("---\ntitle: Source of "+req.path+"\n---\n\n```html\n" + data + "\n```", false, true));
     res.send(pageComponents.makePageFrom("source", data, req.path));
   });
 });
 
-// listen for requests :)
 var listener = app.listen(process.env.PORT, function() {
   console.log("Your app is listening on port " + listener.address().port);
 });

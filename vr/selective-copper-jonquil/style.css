@@ -24,16 +24,6 @@ h2:first-of-type+ol>li {
   
   margin: 10px 10px;
 } 
-/*
-h1+ol:first-of-type>li>a::after {
-  content:' ';
-  background-color: rgba(245, 245, 245, 0.8);
-  position:absolute;
-  top:0;
-  display:block;
-  width:100%;
-  height: 30%;
-}*/
 
 
 h2:first-of-type+ol>li>a {
@@ -103,38 +93,6 @@ h2:first-of-type+ol>li:nth-child(11) {
 .exampleList .sep {
   margin-top: var(--list-space);
 }
-/*
-.exampleList li:not([id^="01"])+li[id^="01"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="02"])+li[id^="02"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="03"])+li[id^="03"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="04"])+li[id^="04"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="05"])+li[id^="05"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="06"])+li[id^="06"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="07"])+li[id^="07"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="08"])+li[id^="08"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="09"])+li[id^="09"] {
-  margin-top: var(--list-space);
-}
-.exampleList li:not([id^="10"])+li[id^="10"] {
-  margin-top: var(--list-space);
-}
-*/
 .clearFix{
   clear: both;
 }
@@ -377,7 +335,7 @@ ol.menu li {
   display: inline-block;
 
   margin: 5px 10px;
-  background-color: #d0e9f1; /* #f2f2f2;*/
+  background-color: #d0e9f1;
   flex-grow: 1;
   text-align: center;
 }
@@ -391,7 +349,6 @@ ol.menu a {
 ol.menu:first-of-type li:first-of-type,
 ol.menu:first-of-type li:nth-last-child(2),
 ol.menu:first-of-type li:last-of-type {
-  /*display: inline-block;*/
   background-color: #f2f2f2;
 }
 
@@ -426,25 +383,25 @@ ol.menu li a {
   }
 }
 #myBtn {
-  display: none; /* Hidden by default */
-  position: fixed; /* Fixed/sticky position */
-  bottom: 20px; /* Place the button at the bottom of the page */
+  display: none;
+  position: fixed;
+  bottom: 20px;
   
       right: calc( (100vw - 800px) / 2 );
     transform: translate(150%, 0);
-  z-index: 99; /* Make sure it does not overlap */
-  border: none; /* Remove borders */
-  outline: none; /* Remove outline */
-  background-color: #ff8c40; /* Set a background color */
-  color: white; /* Text color */
-  cursor: pointer; /* Add a mouse pointer on hover */
-  padding: 15px; /* Some padding */
-  border-radius: 10px; /* Rounded corners */
-  font-size: 18px; /* Increase font size */
+  z-index: 99;
+  border: none;
+  outline: none;
+  background-color: #ff8c40;
+  color: white;
+  cursor: pointer;
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 18px;
 }
 
 #myBtn:hover {
-  background-color: #555; /* Add a dark-grey background on hover */
+  background-color: #555;
 }
 
 h1 {

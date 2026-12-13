@@ -8,7 +8,6 @@
   </head>
   <body>
     <a-scene>
-      <!-- Mundo/Assets -->
  
 
       <a-entity environment="preset: forest; playArea: 20;"></a-entity>
@@ -81,12 +80,10 @@
       
  
 
-      <!-- Objetos -->
       
          
       
       
-      <!-- Guia -->
       
 
       
@@ -108,7 +105,6 @@
         color = "yellow"
       ></a-text>
 
-      <!-- Localização para onde o objeto guia será movido -->
       <a-sphere
         id="destino"
         position="-7 0 15"
@@ -116,7 +112,6 @@
         radius="0.05"
       ></a-sphere>
       
-      <!-- a-box-_- -->
       
       
       <a-box 
@@ -129,7 +124,6 @@
       ></a-box>
       
       
-      <!-- Barraca1 -->
 
       <a-entity
         gltf-model="#Booth1"
@@ -138,7 +132,6 @@
         rotation="0 90 0"
       ></a-entity>
 
-      <!-- Charada -->
 
       <a-entity
         id="charada"
@@ -158,7 +151,6 @@
         ></a-text
       ></a-entity>
 
-      <!-- Respostas -->
 
       <a-entity
         id="resposta2"
@@ -209,7 +201,6 @@
         rotation="0 90 0"
       ></a-text>
 
-      <!-- Texto output-->
       <a-text
         id="acertou"
         value="Conseguiste obter a permissao para ver o filme! Passa pela proxima barraca para validar o teu bilhete "
@@ -233,7 +224,6 @@
       
       
 
-      <!-- Robo 1 -->
       <a-entity
         id="anima"
         gltf-model="#robot1"
@@ -243,7 +233,6 @@
       ></a-entity>
       
       
-      <!-- Sensor de proximidade -->
       
       
       <a-box
@@ -268,7 +257,6 @@
       
 
       
-      <!--  -->
       
       <a-entity
         gltf-model="#booth2"
@@ -287,7 +275,6 @@
       
    
       
-      <!-- Sensor de proximidade -->
       
       
       <a-box
@@ -351,7 +338,6 @@
         color = "red"
       ></a-text>
       
-      <!-- Portal -->
       <a-entity
         id = "portal1"
         gltf-model="#portal"
@@ -400,7 +386,6 @@
       
       
 
-      <!-- ##################Scripts###################333 -->
 
       
 
@@ -430,7 +415,6 @@
 
     </a-scene>
 
-    <!-- scripts do projeto, carregados no fim da página -->
     <script src="scripts.js"></script>
   </body>
 </html>

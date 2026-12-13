@@ -1,19 +1,9 @@
-/* global AFRAME, annyang */
 
-// Componentes speech-command e annyang-speech-recognition.
-// Baseado em aframe-speech-command-component (licença MIT, Leonardo Malave):
-// https://github.com/lmalave/aframe-speech-command-component
-// Adaptado para:
-//  - reconhecer palavras-chave dentro da frase (não é preciso dizer a frase exata);
-//  - comparar todas as alternativas que o reconhecedor propõe;
-//  - permitir mudar a língua (opcional, com um <select>);
-//  - mostrar no ecrã o que foi ouvido e o comando executado.
 
 if (typeof AFRAME === 'undefined') {
   throw new Error('Component attempted to register before AFRAME was available.');
 }
 
-// Normaliza um texto: minúsculas, sem acentos e sem pontuação ("Ir para a Cidade!" -> "ir para a cidade")
 function normalizar(texto) {
   return texto.toLowerCase()
     .normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -22,7 +12,6 @@ function normalizar(texto) {
     .trim();
 }
 
-// Sistema: guarda todos os componentes speech-command da cena
 AFRAME.registerSystem('speech-command', {
   init: function () {
     this.entities = [];
@@ -35,10 +24,6 @@ AFRAME.registerSystem('speech-command', {
     if (index >= 0) { this.entities.splice(index, 1); }
   },
 
-  // Procura o comando que corresponde a uma das frases ouvidas.
-  // Uma palavra-chave serve se todas as palavras dela estiverem na frase, por qualquer ordem
-  // (assim "mostra o menu" corresponde a "mostra menu").
-  // Ganha a palavra-chave mais comprida encontrada (assim "esconder menu" ganha a "menu").
   procura: function (frases) {
     var melhor = null;
     var tamanho = 0;
@@ -55,16 +40,12 @@ AFRAME.registerSystem('speech-command', {
           }
         }
       }
-      // se a alternativa mais provável já deu resultado, não é preciso ver as outras
       if (melhor) { break; }
     }
     return melhor;
   }
 });
 
-// Um comando de voz.
-// command:  nome do comando (também serve de palavra-chave)
-// keywords: outras palavras ou frases que ativam o comando, separadas por vírgulas
 AFRAME.registerComponent('speech-command', {
   multiple: true,
   schema: {
@@ -90,7 +71,6 @@ AFRAME.registerComponent('speech-command', {
   },
 
   update: function () {
-    // lista de palavras-chave já normalizadas: o comando + as keywords
     var lista = [this.data.command].concat(this.data.keywords.split(','));
     this.palavrasChave = lista.map(normalizar).filter(function (p) { return p.length > 0; });
   },
@@ -116,11 +96,6 @@ AFRAME.registerComponent('speech-command', {
   }
 });
 
-// Liga o reconhecimento de voz (annyang) aos comandos da cena.
-// lang:   língua do reconhecedor (por exemplo "en-US")
-// botao:  botão que liga/desliga o microfone (o Chrome exige um clique do utilizador)
-// idioma: <select> opcional para mudar a língua
-// estado: elemento onde se escreve o que está a acontecer
 AFRAME.registerComponent('annyang-speech-recognition', {
   schema: {
     lang: { type: 'string', default: 'en-US' },
@@ -133,7 +108,6 @@ AFRAME.registerComponent('annyang-speech-recognition', {
     var self = this;
     this.aOuvir = false;
 
-    // browser sem reconhecimento de voz (por exemplo Firefox)
     if (typeof annyang === 'undefined' || !annyang) {
       this.mostra('Este browser não suporta reconhecimento de voz. Use o Chrome (ou Edge).', 'erro');
       if (this.data.botao) { this.data.botao.disabled = true; }
@@ -143,11 +117,8 @@ AFRAME.registerComponent('annyang-speech-recognition', {
     annyang.setLanguage(this.data.lang);
     if (this.data.idioma) { this.data.idioma.value = this.data.lang; }
 
-    // no computador a escuta é contínua (uma só sessão recebe todas as frases);
-    // no telemóvel usa frases curtas, que funcionam melhor no Android
     this.continua = !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    // result: recebe todas as alternativas que o reconhecedor propõe (a mais provável primeiro)
     annyang.addCallback('result', function (frases) {
       console.log('[voz] ouvi:', frases);
       var r = self.el.sceneEl.systems['speech-command'].procura(frases);
@@ -163,7 +134,6 @@ AFRAME.registerComponent('annyang-speech-recognition', {
       console.log('[voz] a ouvir');
       self.mostra('🎤 A ouvir… (' + (self.data.idioma ? self.data.idioma.value : self.data.lang) + ')', 'ok');
     });
-    // a escuta parou: o annyang tenta reiniciar sozinho; se não conseguir, a mensagem fica visível
     annyang.addCallback('end', function () {
       console.log('[voz] parou');
       if (self.aOuvir) { self.mostra('Parado — a reiniciar… (se não voltar, carregue em "Ativar voz")', 'aviso'); }
@@ -183,7 +153,6 @@ AFRAME.registerComponent('annyang-speech-recognition', {
       self.mostra('Erro de rede: o reconhecimento de voz do Chrome precisa de internet.', 'erro');
     });
 
-    // botão: liga e desliga o microfone
     if (this.data.botao) {
       this.data.botao.addEventListener('click', function () {
         if (self.aOuvir) {
@@ -191,8 +160,6 @@ AFRAME.registerComponent('annyang-speech-recognition', {
           self.aOuvir = false;
           self.mostra('Microfone desligado.', 'aviso');
         } else {
-          // autoRestart: volta a ouvir sozinho quando o reconhecedor pára
-          // continuous: contínua no computador, frases curtas no telemóvel (ver this.continua)
           annyang.start({ autoRestart: true, continuous: self.continua });
           self.aOuvir = true;
         }
@@ -200,12 +167,10 @@ AFRAME.registerComponent('annyang-speech-recognition', {
       });
     }
 
-    // mudar a língua (pt-PT / en-US)
     if (this.data.idioma) {
       this.data.idioma.addEventListener('change', function () {
         annyang.setLanguage(self.data.idioma.value);
         if (self.aOuvir) {
-          // reinicia para a nova língua ter efeito
           annyang.abort();
           annyang.start({ autoRestart: true, continuous: self.continua });
         }
@@ -221,7 +186,6 @@ AFRAME.registerComponent('annyang-speech-recognition', {
     }
   },
 
-  // escreve uma mensagem na caixa de estado (tipo: ok, aviso ou erro)
   mostra: function (texto, tipo) {
     if (this.data.estado) {
       this.data.estado.textContent = texto;

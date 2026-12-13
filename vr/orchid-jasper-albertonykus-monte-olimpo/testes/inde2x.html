@@ -2,10 +2,8 @@
   <head>
     <title>Monte Olimpo - TI-LAD</title>
 
-    <!-- A-Frame -->
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
 
-    <!-- Componentes do A-Frame -->
     <script src="https://unpkg.com/aframe-environment-component/dist/aframe-environment-component.min.js"></script>
     <script src="https://unpkg.com/aframe-event-set-component@^4.0.0/dist/aframe-event-set-component.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.4.0/dist/aframe-extras.min.js"></script>
@@ -32,7 +30,6 @@
     </a-assets>
 
     <a-scene >
-      <!-- Ambiente da Antiga Grécia-->
       <a-entity
         environment="dressing: none; playArea: 1;"
         shadow="receive: true"
@@ -57,7 +54,6 @@
       </a-entity>
       
       
-      <!-- Bússola -->
       <a-entity id="posições">
         <a-entity id="pos1" position="-25 .5 0"></a-entity>
         <a-entity id="pos2" position="-25 .5 50"></a-entity>
@@ -82,7 +78,6 @@
       
       
       
-      <!-- Deméter e Colheita -->
       <a-entity id="colheita"
                 >
         <a-entity id="demeter"
@@ -191,7 +186,6 @@
       </a-entity>
       
       
-      <!-- Câmara, Cursor e Controlos -->
       <a-entity id="rig"
           movement-controls
           speed="0.1"
@@ -207,7 +201,6 @@
       </a-entity>
     </a-scene>
 
-    <!-- scripts do projeto, carregados no fim da página -->
     <script src="bussola.js"></script>
     <script src="demeter.js"></script>
   </body>

@@ -40,7 +40,6 @@
       environment="preset: forest"
       vr-mode-ui="enabled: true"
     >
-      <!-- Lights -->
       <a-light type="ambient" color="#888"></a-light>
       <a-light
         type="point"
@@ -49,7 +48,6 @@
         color="#FFF"
       ></a-light>
 
-      <!-- Text -->
       <a-text
         value="Seja Bem-vindo, desfrute da obra!"
         position="-2 4 -5"
@@ -57,7 +55,6 @@
         width="6"
       ></a-text>
 
-      <!-- 3D Model -->
       <a-entity
         gltf-model="#tree"
         position="0 0 -3"
@@ -65,7 +62,6 @@
         animation="property: rotation; to: 0 360 0; loop: true; dur: 10000"
       ></a-entity>
 
-      <!-- Magica Voxel Model -->
       <a-entity
         static-body
         position="-2 1 -4"
@@ -74,7 +70,6 @@
         class="interactive"
       ></a-entity>
 
-      <!-- Portal -->
       <a-entity
         geometry="primitive: ring; radiusInner: 1.5; radiusOuter: 2"
         material="color: #00f"
@@ -84,12 +79,10 @@
         teleport-to="#new-location"
       ></a-entity>
 
-      <!-- 360º VR -->
       <a-sky
         src="https://cdn.aframe.io/360-image-gallery-boilerplate/img/sechelt.jpg"
       ></a-sky>
 
-      <!-- Sound -->
       <a-sound
         src="https://cdn.aframe.io/basic-guide/audio/backgroundnoise.wav"
         autoplay="true"
@@ -97,7 +90,6 @@
         position="0 1.6 -2"
       ></a-sound>
 
-      <!-- Interactions -->
       <a-box
         position="-1 0.5 -3"
         rotation="0 45 0"
@@ -107,7 +99,6 @@
         class="interactive"
       ></a-box>
 
-      <!-- Proximity -->
       <a-entity
         id="proximity-sphere"
         geometry="primitive: sphere; radius: 1"
@@ -119,7 +110,6 @@
         
       </a-entity>
 
-      <!-- Teleport Location -->
       <a-entity
         id="new-location"
         position="0 1.6 -10"

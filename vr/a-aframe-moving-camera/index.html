@@ -5,14 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Câmara em movimento</title>
     <script src="https://aframe.io/releases/1.0.4/aframe.min.js"></script>
-    <!-- função moveCamera, chamada pelo botão "Move Camera" -->
     <script src="script.js"></script>
   </head>
   <body>
     <a-scene background="color: #FAFAFA">
       <a-entity id="cameraWrapper" position="0 0 0">
-        <!-- a câmara avança até z = -10 em 2 segundos -->
-        <!-- no original usava <a-animation>, que já não existe no A-Frame 1.x; agora usa o componente animation -->
         <a-camera
           wasd-controls-enabled="false"
           look-controls="reverseMouseDrag: true"
@@ -26,7 +23,6 @@
       <a-plane position="0 0 -4" rotation="-90 0 0" width="4" height="4" color="#7BC8A4" shadow></a-plane>
     </a-scene>
 
-    <!-- botão HTML por cima da cena: roda a câmara suavemente para uma direção -->
     <button type="button" style="position: fixed; top: 10px; left: 10px" onclick="moveCamera(-0.1, 0.85)">
       Move Camera
     </button>

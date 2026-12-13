@@ -7,13 +7,11 @@
   </head>
   <body>
     <a-scene>
-      <!-- Camera with aabb-collider component -->
       <a-entity id="camera" camera look-controls wasd-controls
                 aabb-collider="objects: .collidable"
                 position="0 1.6 0">
       </a-entity>
 
-      <!-- Collidable entities -->
       <a-box class="collidable" position="0 1 -5" depth="1" height="1" width="1" color="#4CC3D9"></a-box>
       <a-sphere class="collidable" position="2 1 -5" radius="1" color="#EF2D5E"></a-sphere>
       <a-cylinder class="collidable" position="-2 1 -5" radius="0.5" height="1" color="#FFC65D"></a-cylinder>
@@ -21,7 +19,6 @@
       <a-sky color="#ECECEC"></a-sky>
     </a-scene>
 
-    <!-- scripts do projeto, carregados no fim da página -->
     <script src="scripts.js"></script>
   </body>
 </html>

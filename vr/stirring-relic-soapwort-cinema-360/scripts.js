@@ -1,6 +1,4 @@
-// Código do projeto que estava dentro de index.html (passou para este ficheiro).
 
-// ---- bloco 1 (antes no <body>) ----
 const guia = document.querySelector("#guia");
 const destino = document.querySelector("#destino");
 
@@ -18,24 +16,20 @@ guia.addEventListener("click", () => {
 });
       
 
-// ---- bloco 2 (antes no <body>) ----
 AFRAME.registerComponent("cursor-listener", {
   init: function () {
     const el = this.el;
     el.addEventListener("mouseenter", function () {
-      // Exibe a charada quando o cursor aponta para o objeto principal
       document
         .querySelector("#charada a-text")
         .setAttribute("visible", true);
     });
     el.addEventListener("mouseleave", function () {
-      // Oculta a charada quando o cursor sai do objeto principal
       document
         .querySelector("#charada a-text")
         .setAttribute("visible", false);
     });
     el.addEventListener("click", function () {
-      // Verifica se o objeto clicado é uma resposta
       if (el.id.startsWith("resposta")) {
         if (el.id === "resposta1") {
           document
@@ -56,7 +50,6 @@ AFRAME.registerComponent("cursor-listener", {
 });
       
 
-// ---- bloco 3 (antes no <body>) ----
 const guiatalk = document.querySelector("#guiatalk");
 
 const distanciaProximidade4 = 6;
@@ -77,11 +70,9 @@ function verificarProximidade4() {
   }
 }
 
-// Verifica a proximidade a cada quadro (frame)
 setInterval(verificarProximidade4, 100);
       
 
-// ---- bloco 4 (antes no <body>) ----
 const meuObjeto = document.querySelector("#anima");
 let subindo = true;
 let angulo = 0;
@@ -105,7 +96,6 @@ function atualizarAnimacao() {
 atualizarAnimacao();
       
 
-// ---- bloco 5 (antes no <body>) ----
 const meuObjeto3 = document.querySelector("#guia");
 let subindo3 = true;
 let angulo3 = 0;
@@ -129,7 +119,6 @@ function atualizarAnimacao3() {
 atualizarAnimacao3();
       
 
-// ---- bloco 6 (antes no <body>) ----
 const meuObjeto2 = document.querySelector("#anima2");
 let subindo2 = true;
 let angulo2 = 0;
@@ -153,11 +142,9 @@ function atualizarAnimacao2() {
 atualizarAnimacao2();
       
 
-// ---- bloco 7 (antes no <body>) ----
 const sensor = document.querySelector("#sensor");
 const talk = document.querySelector("#talk");
 
-// Distância de proximidade (ajuste conforme necessário)
 const distanciaProximidade = 2;
 
 function verificarProximidade() {
@@ -167,7 +154,7 @@ function verificarProximidade() {
   );
 
   if (distancia <= distanciaProximidade) {
-    talk.setAttribute("visible", true); // Exibe o texto
+    talk.setAttribute("visible", true);
     setTimeout(() => {
       talk.setAttribute(
         "value",
@@ -175,19 +162,16 @@ function verificarProximidade() {
       );
     }, 4000);
   } else {
-    talk.setAttribute("visible", false); // Esconde o texto
+    talk.setAttribute("visible", false);
   }
 }
 
-// Verifica a proximidade a cada quadro (frame)
-setInterval(verificarProximidade, 100); // Ajuste o intervalo conforme necessário
+setInterval(verificarProximidade, 100);
       
 
-// ---- bloco 8 (antes no <body>) ----
 const sensor2 = document.querySelector("#sensor2");
 const talk2 = document.querySelector("#talk2");
 
-// Distância de proximidade (ajuste conforme necessário)
 const distanciaProximidade2 = 2;
 
 function verificarProximidade2() {
@@ -197,7 +181,7 @@ function verificarProximidade2() {
   );
 
   if (distancia2 <= distanciaProximidade2) {
-    talk2.setAttribute("visible", true); // Exibe o texto
+    talk2.setAttribute("visible", true);
     setTimeout(() => {
       talk2.setAttribute(
         "value",
@@ -205,15 +189,13 @@ function verificarProximidade2() {
       );
     }, 4000);
   } else {
-    talk2.setAttribute("visible", false); // Esconde o texto
+    talk2.setAttribute("visible", false);
   }
 }
 
-// Verifica a proximidade a cada quadro (frame)
-setInterval(verificarProximidade2, 100); // Ajuste o intervalo conforme necessário
+setInterval(verificarProximidade2, 100);
       
 
-// ---- bloco 9 (antes no <body>) ----
 const minhaCaixa = document.querySelector("#minha-caixa");
 const acertouTexto = document.querySelector("#acertou");
 const val = document.querySelector("#val");
@@ -235,8 +217,6 @@ minhaCaixa.addEventListener("click", () => {
 });
       
 
-// ---- bloco 10 (antes no <body>) ----
-// Adiciona event listeners para toques na tela
 document.addEventListener("touchstart", iniciarMovimento);
 document.addEventListener("touchend", pararMovimento);
 
@@ -250,7 +230,6 @@ function iniciarMovimento(e) {
   var toqueX = e.touches[0].clientX;
   var toqueY = e.touches[0].clientY;
 
-  // Define a direção com base na posição do toque
   if (toqueX < larguraTela / 2 && toqueY < alturaTela / 2) {
     direcao = "frente";
   } else if (toqueX >= larguraTela / 2 && toqueY < alturaTela / 2) {

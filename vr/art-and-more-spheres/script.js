@@ -32,7 +32,6 @@ function getRandomColor() {
   }
   return color;
 }
-  // Function to create a random position within a certain range
   function getRandomPosition() {
     return {
       x: Math.random() * 1 - .5,
@@ -41,7 +40,6 @@ function getRandomColor() {
     };
   }
 
-  // Create spheres
   for (let i = 0; i < numSpheres; i++) {
     const position = getRandomPosition();
     const sphere = document.createElement('a-sphere');

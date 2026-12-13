@@ -1,6 +1,4 @@
-// Código do projeto que estava dentro de index.html (passou para este ficheiro).
 
-// ---- bloco 1 (antes no <head>) ----
 AFRAME.registerComponent('collision-wire', {
   schema: {
     element: {type: 'string'}

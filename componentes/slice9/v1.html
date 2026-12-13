@@ -3,17 +3,11 @@
   <head>
     <meta charset="utf-8">
     <title>Slice9: A-Frame Registry</title>
-    <!--
-      Componente "Slice9" do A-Frame Registry (https://aframe.io/aframe-registry/)
-      Imagem "9-slice": os cantos mantêm o tamanho e o centro estica (ótimo para painéis e balões).
-      Um balão de texto feito com uma imagem pequena esticada sem deformar os cantos.
-    -->
     <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
     <script src="https://unpkg.com/aframe-slice9-component@1.0.0/dist/aframe-slice9-component.min.js"></script>
   </head>
   <body>
     <a-scene>
-      <!-- left, right, top, bottom: pixeis da imagem que marcam os cantos que nao esticam -->
       <a-entity slice9="width: 2; height: 1; left: 20; right: 43; top: 20; bottom: 43; src: assets/tooltip.png"
                 position="0 2 -3">
         <a-text value="Ola! Sou um painel slice9" align="center" width="3" color="#000" position="0 0.05 0.01"></a-text>

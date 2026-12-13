@@ -1,4 +1,3 @@
-// Botões de tamanho: mudam a escala da entidade #dino
 function setSize(scale) {
   document.getElementById('dino').setAttribute('scale', { x: scale, y: scale, z: scale });
 }

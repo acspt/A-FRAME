@@ -1,4 +1,3 @@
-// camera-log.js
 AFRAME.registerComponent("camera-log", {
   tick: function () {
     const camera = this.el;

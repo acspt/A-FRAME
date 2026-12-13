@@ -1,15 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Deméter Colheita Variáveis e Constantes
   const caixas = document.querySelectorAll(".colheita");
   const demeter = document.querySelector("#demeter");
   const player = document.querySelector("#rig");
   const ending = document.querySelector("#ending");
   let caixasClicked = 0;
 
-  // Inicialização Deméter
   demeter.classList.add("disabled");
 
-  // For Loop que adiciona um Event Listener a todas as caixas
   caixas.forEach((caixa) => {
     caixa.addEventListener("click", function () {
       if (!caixa.classList.contains("clicked")) {

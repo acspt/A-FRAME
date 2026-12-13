@@ -5,17 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>360&deg; Image Gallery com comandos de voz (Vosk)</title>
     <meta name="description" content="Galeria de imagens 360 controlada por voz (A-Frame)" />
-    <!-- Exemplo "image-gallery" do aframe-speech-command-component (licença MIT, Leonardo Malave):
-         https://github.com/lmalave/aframe-speech-command-component -->
 
-    <!-- Vosk (vosk-browser): reconhecimento de fala que corre no browser (WebAssembly), em qualquer browser moderno -->
-    <!-- modelo de inglês em model/ (vosk-model-small-en-us-0.15, licença Apache 2.0, alphacephei.com/vosk) -->
     <script src="https://cdn.jsdelivr.net/npm/vosk-browser@0.0.8/dist/vosk.js"></script>
     <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
     <script src="https://unpkg.com/aframe-event-set-component@5.0.0/dist/aframe-event-set-component.min.js"></script>
     <script src="https://unpkg.com/aframe-layout-component@5.3.0/dist/aframe-layout-component.min.js"></script>
     <style>
-      /* caixa de controlo da voz, no canto superior esquerdo, à frente da cena */
       #voz {
         position: fixed; top: 10px; left: 10px; z-index: 10; max-width: 340px;
         padding: 10px; border-radius: 8px; background: rgba(0, 0, 0, 0.6);
@@ -26,7 +21,6 @@
       #voz-estado.ok { color: #7CFC00; }
       #voz-estado.aviso { color: #ffd54f; }
       #voz-estado.erro { color: #ff8a80; }
-      /* lista dos comandos de voz, no canto superior direito */
       #comandos {
         position: fixed; top: 10px; right: 10px; z-index: 10;
         padding: 10px 14px; border-radius: 8px; background: rgba(0, 0, 0, 0.6);
@@ -34,7 +28,6 @@
       }
       #comandos ul { margin: 6px 0 0; padding-left: 18px; }
       #comandos li { margin: 2px 0; }
-      /* explicação da biblioteca, no canto inferior esquerdo */
       #biblioteca {
         position: fixed; bottom: 10px; left: 10px; z-index: 10; max-width: 420px;
         padding: 10px 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.6);
@@ -45,14 +38,11 @@
     </style>
   </head>
   <body>
-    <!-- Caixa de controlo da voz, por cima da cena -->
-    <!-- o microfone só liga com o botão: o Chrome exige um clique do utilizador -->
     <div id="voz">
       <button id="voz-botao" type="button">🎤 Ativar voz</button>
       <div id="voz-estado">Carregue em "Ativar voz" e autorize o microfone.</div>
     </div>
 
-    <!-- Lista dos comandos de voz, no canto superior direito -->
     <div id="comandos">
       <strong>Voice commands</strong>
       <ul>
@@ -65,7 +55,6 @@
       </ul>
     </div>
 
-    <!-- explicação da biblioteca de reconhecimento de fala -->
     <div id="biblioteca">
       <p><strong>Biblioteca: <a href="https://ccoreilly.github.io/vosk-browser/" target="_blank">Vosk</a> (vosk-browser)</strong></p>
       <p>O reconhecimento de fala corre no próprio browser (motor Kaldi em WebAssembly), sem enviar o áudio para servidores, e funciona em qualquer browser moderno. Usa o modelo de inglês <code>vosk-model-small-en-us-0.15</code> (41 MB, descarregado só da primeira vez) e uma gramática com as frases dos comandos, o que o torna mais preciso.</p>
@@ -83,13 +72,10 @@
         <audio id="click-sound" crossorigin="anonymous" src="assets/click.ogg"></audio>
       </a-assets>
 
-      <!-- reconhecimento de fala com o Vosk (só as frases dos comandos, em inglês) -->
       <a-entity id="vosk" vosk-recognition="modelo: model/vosk-model-small-en-us-0.15.tar.gz"></a-entity>
 
-      <!-- imagem 360 -->
       <a-sky id="image-360" radius="10" src="#city"></a-sky>
 
-      <!-- menu com as miniaturas: aparece com "show menu" e desaparece com "hide menu" -->
       <a-entity id="links" layout="type: line; margin: 1.5" position="-1.5 -1 -4" visible="false"
                 voice-command__show="command: show menu; keywords: open menu, show the menu, open the menu; attribute: visible; value: true;"
                 voice-command__hide="command: hide menu; keywords: close menu, hide the menu, close the menu; attribute: visible; value: false;"
@@ -126,7 +112,6 @@
                  update-raycaster="#cursor"></a-plane>
       </a-entity>
 
-      <!-- câmara + cursor -->
       <a-entity camera look-controls>
         <a-cursor id="cursor"
                   animation__click="property: scale; startEvents: click; from: 0.1 0.1 0.1; to: 1 1 1; dur: 150"
@@ -137,8 +122,6 @@
       </a-entity>
     </a-scene>
 
-    <!-- scripts do projeto, carregados no fim da página -->
-    <!-- componentes voice-command e vosk-recognition -->
     <script src="js/vosk-speech.js"></script>
     <script src="js/set-image.js"></script>
     <script src="js/update-raycaster.js"></script>

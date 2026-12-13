@@ -15,5 +15,4 @@ function run() {
   }
 }
 
-// Delay execution of myFunction by 10 seconds (10,000 milliseconds)
 setTimeout(run, 10000);

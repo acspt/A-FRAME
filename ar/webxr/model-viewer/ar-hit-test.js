@@ -1,4 +1,3 @@
-/* global AFRAME, THREE */
 AFRAME.registerComponent('ar-hit-test', {
   schema: {targetEl: {type: 'selector'}},
 

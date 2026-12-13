@@ -1,9 +1,3 @@
-/******************************************************************************
-TIP: Gallery theme displays your links with background images from settings.json
-
-Edit / copy or create your own CSS file in public/styles/themes
-Select your chosen CSS by adding the theme name (e.g. gallery) in settings.json
-******************************************************************************/
 
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@100&display=swap");
 
@@ -47,7 +41,6 @@ ul.link-list {
 }
 @media (min-width: 500px) {
   ul.link-list {
-    /*Define our columns */
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   }
 }
@@ -90,7 +83,6 @@ ul.link-list li a:hover span, ul.link-list li a:focus span {
   min-height: 100%;
   padding-top: 48%;
 }
-/* Add urls for any images you want to display in settings.json for each link */
 ul.link-list li a img {
   display: block;
   position: absolute;

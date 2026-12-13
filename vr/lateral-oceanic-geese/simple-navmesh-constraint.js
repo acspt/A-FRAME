@@ -1,4 +1,3 @@
-/* global AFRAME, THREE */
 
 AFRAME.registerComponent('simple-navmesh-constraint', {
   schema: {
@@ -39,14 +38,14 @@ AFRAME.registerComponent('simple-navmesh-constraint', {
     const nextPosition = new THREE.Vector3();
     const tempVec = new THREE.Vector3();
     const scanPattern = [
-      [0,1], // Default the next location
-      [0,0.5], // Check that the path to that location was fine
-      [30,0.4], // A little to the side shorter range
-      [-30,0.4], // A little to the side shorter range
-      [60,0.2], // Moderately to the side short range
-      [-60,0.2], // Moderately to the side short range
-      [80,0.06], // Perpendicular very short range
-      [-80,0.06], // Perpendicular very short range
+      [0,1],
+      [0,0.5],
+      [30,0.4],
+      [-30,0.4],
+      [60,0.2],
+      [-60,0.2],
+      [80,0.06],
+      [-80,0.06],
     ];
     const down = new THREE.Vector3(0,-1,0);
     const raycaster = new THREE.Raycaster();
@@ -73,7 +72,6 @@ AFRAME.registerComponent('simple-navmesh-constraint', {
       if (nextPosition.distanceTo(this.lastPosition) <= 0.01) return;
       
       let didHit = false;
-      // So that it does not get stuck it takes as few samples around the user and finds the most appropriate
       scanPatternLoop:
       for (const [angle, distance] of scanPattern) {
         tempVec.subVectors(nextPosition, this.lastPosition);
@@ -87,7 +85,6 @@ AFRAME.registerComponent('simple-navmesh-constraint', {
         raycaster.intersectObjects(this.objects, true, results);
         
         if (results.length) {
-          // If it hit something we want to avoid then ignore it and stop looking
           for (const result of results) {
             if(this.excludes.includes(result.object.el)) {
               results.splice(0);

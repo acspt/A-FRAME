@@ -1,8 +1,3 @@
-/*
- * @author zz85 / https://github.com/zz85
- * @author mrdoob / http://mrdoob.com
- * Running this will allow you to drag three.js objects around the screen.
- */
 
 THREE.DragControls = function (_objects, _camera, _domElement) {
   if (_objects instanceof THREE.Camera) {
@@ -24,7 +19,6 @@ THREE.DragControls = function (_objects, _camera, _domElement) {
   var _selected = null,
     _hovered = null;
 
-  //
 
   var scope = this;
 
@@ -203,7 +197,6 @@ THREE.DragControls = function (_objects, _camera, _domElement) {
 
   activate();
 
-  // API
 
   this.enabled = true;
 
@@ -211,7 +204,6 @@ THREE.DragControls = function (_objects, _camera, _domElement) {
   this.deactivate = deactivate;
   this.dispose = dispose;
 
-  // Backward compatibility
 
   this.setObjects = function () {
     console.error("THREE.DragControls: setObjects() has been removed.");
@@ -258,7 +250,6 @@ AFRAME.registerComponent("drag-controls", {
 
       enablePositionChangeDetection(obj);
 
-      // Listen for the custom 'positionchanged' event
       obj.addEventListener("positionchanged", (event) => {
         const p = event.position;
         var str = p.x.toFixed(0) + " " + p.y.toFixed(0) + " " + p.z.toFixed(0);
@@ -275,7 +266,6 @@ AFRAME.registerComponent("drag-controls", {
     });
   },
 });
-// Function to enable position change detection
 function enablePositionChangeDetection(obj) {
   const position = obj.position;
   const mailbox = { positionChanged: false };

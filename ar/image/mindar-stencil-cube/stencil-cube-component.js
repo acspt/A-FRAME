@@ -1,14 +1,14 @@
 AFRAME.registerComponent('stencil-cube', {
     schema: {
-        gltfScale: { type: 'number', default: 1 }, // indicate scale of attached gltf file
-        gltfPosition: { type: 'vec3', default: { x: 0, y: 0, z: -1 } }, // position
-        gltfRotation: { type: 'vec3', default: { x: 0, y: 0, z: 0 } }, // rotation
-        applyColor: { type: 'boolean', default: false }, // solid color will be applied to gltf file, else use original texture
-        objectColor: { type: 'string', default: 'green' }, // if true shows gltf in green
-        planeColor: { type: 'string', default: '#ffffff' }, // color of background of stencil
-        gltfUrls: { type: 'array', default: [] }, // links to gltf files for each side
+        gltfScale: { type: 'number', default: 1 },
+        gltfPosition: { type: 'vec3', default: { x: 0, y: 0, z: -1 } },
+        gltfRotation: { type: 'vec3', default: { x: 0, y: 0, z: 0 } },
+        applyColor: { type: 'boolean', default: false },
+        objectColor: { type: 'string', default: 'green' },
+        planeColor: { type: 'string', default: '#ffffff' },
+        gltfUrls: { type: 'array', default: [] },
         stencilTransparent: { type: 'boolean', default: false },
-        stencilOpacity: { type: 'number', default: 1 } // whether to make the stencil material transparent
+        stencilOpacity: { type: 'number', default: 1 }
     },
     init: function () {
         const clock = new THREE.Clock();
@@ -16,7 +16,6 @@ AFRAME.registerComponent('stencil-cube', {
         const camera = this.el.sceneEl.camera;
         const data = this.data;
 
-        // LIGHTS
         scene.add(new THREE.AmbientLight(0xffffff, 0.9));
         const dirLight = new THREE.DirectionalLight(0xffffff, 1);
         dirLight.position.set(5, 10, 7.5);
@@ -29,9 +28,7 @@ AFRAME.registerComponent('stencil-cube', {
         dirLight.shadow.mapSize.height = 1024;
         scene.add(dirLight);
 
-        // RENDERER
         const renderer = this.el.sceneEl.renderer;
-        //renderer.setClearColor(0x453C67); // set if necessary to apply sky color
 
         initPlanes();
         initCube();
@@ -39,7 +36,6 @@ AFRAME.registerComponent('stencil-cube', {
 
         function initCube() {
             const addCubeFace = (objectColor, stencilRef, planePos, planeRot, gltfUrl, scale, rotation) => {
-                // CUBE FACE
                 const planeGeom = new THREE.PlaneGeometry();
                 const stencilMat = new THREE.MeshPhongMaterial({ color: data.planeColor });
                 stencilMat.depthWrite = false;
@@ -60,48 +56,39 @@ AFRAME.registerComponent('stencil-cube', {
                 scene.add(stencilMesh);
 
                 if (gltfUrl) {
-                    // OBJECT INSIDE CUBE
                     const loader = new THREE.GLTFLoader();
                     loader.load(gltfUrl, function (gltf) {
                         const object = gltf.scene;
                         object.scale.multiplyScalar(scale);
                         object.position.copy(data.gltfPosition);
 
-                        // Rotate object based on face
                         if (stencilRef === 1) {
-                            // Front side
                             object.rotation.x = rotation.x;
                             object.rotation.y = rotation.y;
                             object.rotation.z = rotation.z;
                         } else if (stencilRef === 2) {
-                            // top side
                             object.rotation.x = rotation.x + Math.PI / 2;
                             object.rotation.y = rotation.y;
                             object.rotation.z = rotation.z;
                         } else if (stencilRef === 3) {
-                            // bottom side
                             object.rotation.x = rotation.x - Math.PI / 2;
                             object.rotation.y = rotation.y;
                             object.rotation.z = rotation.z;
                         } else if (stencilRef === 4) {
-                            // back side
                             object.rotation.x = rotation.x + Math.PI;
                             object.rotation.y = rotation.y;
                             object.rotation.z = rotation.z;
                         } else if (stencilRef === 5) {
-                            // Left side
                             object.rotation.x = rotation.x;
                             object.rotation.y = rotation.y + Math.PI / 2;
                             object.rotation.z = rotation.z;
                         } else if (stencilRef === 6) {
-                            // Right side
                             object.rotation.x = rotation.x;
                             object.rotation.y = rotation.y - Math.PI / 2;
                             object.rotation.z = rotation.z;
                         }
 
                         if (data.applyColor) {
-                            // Apply color to the object material
                             const objectMat = object.children[0].material.clone();
                             objectMat.color = new THREE.Color(objectColor);
                             objectMat.stencilWrite = true;
@@ -113,7 +100,6 @@ AFRAME.registerComponent('stencil-cube', {
                             }
                             object.children[0].material = objectMat;
                         } else {
-                            // Use the original material of the object
                             object.traverse(function (child) {
                                 if (child.isMesh) {
                                     const originalMat = child.material.clone();
@@ -122,7 +108,7 @@ AFRAME.registerComponent('stencil-cube', {
                                     originalMat.stencilFunc = THREE.EqualStencilFunc;
                                     if (stencilMat.transparent && data.stencilTransparent) {
                                         originalMat.transparent = true;
-                                        originalMat.opacity = 0.5; // change to 1 if you want originalMaterial be without transparency
+                                        originalMat.opacity = 0.5;
                                     }
                                     child.material = originalMat;
                                 }
@@ -168,7 +154,6 @@ AFRAME.registerComponent('stencil-cube', {
     },
 });
 
-// Just in case for tracking
 AFRAME.registerComponent("world2local", {
     tick: function () {
         var worldToLocal = new THREE.Matrix4();

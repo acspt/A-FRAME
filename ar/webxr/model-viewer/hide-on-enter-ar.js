@@ -1,4 +1,3 @@
-/* global AFRAME */
 AFRAME.registerComponent('hide-on-enter-ar', {
   init: function () {
     var self = this;

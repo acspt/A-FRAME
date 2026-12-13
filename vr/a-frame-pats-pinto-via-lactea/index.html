@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>via lactea</title>
     <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
-    <!-- aframe-curve-component com correções para o A-Frame 1.x (ver o cabeçalho do ficheiro) -->
     <script src="../lib/aframe-curve-component.js"></script>
     <script src="a-frame-animation-camera-alongpath.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.0.0/dist/aframe-extras.min.js"></script>
@@ -22,14 +21,11 @@
       <p>Explore the Solar System with A-Frame!</p>
     </div>
     <a-scene>
-      <!-- imagem hdr fundão -->
       <a-sky
         src="assets/outer-space-background.jpg"
       ></a-sky>
 
-      <!-- Sun with interactivity and light -->
 
-      <!-- Sun with interactivity and light -->
       <a-sphere
         id="sun"
         position="0 1 -5"
@@ -41,13 +37,10 @@
         event-set__mouseleave="color: yellow"
       ></a-sphere>
 
-      <!-- Mercurio -->
       <a-sphere position="2 1 -5" radius="0.05" color="gray"></a-sphere>
 
-      <!-- Venus -->
       <a-sphere position="3 1 -5" radius="0.1" color="orange"></a-sphere>
 
-      <!-- terra e lua  -->
       <a-entity position="4 1 -5">
         <a-sphere
           id="earth"
@@ -68,13 +61,10 @@
         </a-entity>
       </a-entity>
 
-      <!-- Marte -->
       <a-sphere position="5 1 -5" radius="0.07" color="red"></a-sphere>
 
-      <!-- Jupiter -->
       <a-sphere position="7 1 -5" radius="0.5" color="orange"></a-sphere>
 
-      <!-- Saturno -->
       <a-sphere position="9 1 -5" radius="0.4" color="yellow"></a-sphere>
       <a-ring
         position="9 1 -5"
@@ -83,10 +73,8 @@
         color="brown"
       ></a-ring>
 
-      <!-- Urano -->
       <a-sphere position="11 1 -5" radius="0.3" color="lightblue"></a-sphere>
 
-      <!-- Neptuno -->
       <a-sphere position="13 1 -5" radius="0.3" color="blue"></a-sphere>
 
       <a-sphere position="13 1 -5" radius="0.3" color="blue"></a-sphere>
@@ -128,9 +116,7 @@
           ></a-entity>
         </a-camera>
       </a-entity>
-      <!-- Draw the Curve -->
 
-      <!-- Musica   -->
       <a-sound
         src="assets/y2mate.com---Interstellar-Main-Theme-Han.wav"
         autoplay="true"
@@ -138,12 +124,10 @@
         position="0 1 -5"
       ></a-sound>
 
-      <!-- texto via lactea -->
       <a-text value="VIA LACTEA" color="white" position="1 2 -3" scale="2 2 2" animation__a1="property: position; to: 4 4 -3; dur: 2000; dir: alternate; loop: true">
         
       </a-text>
 
-      <!-- foguete -->
     </a-scene>
   
 </body>

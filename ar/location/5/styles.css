@@ -1,16 +1,14 @@
-/* a página ocupa o ecrã todo, sem margens nem barras de deslocamento */
 body {
   margin: 0;
   overflow: hidden;
 }
 
-/* caixa com as coordenadas GPS, no topo do ecrã e por cima da cena */
 #gps {
   position: fixed;
   top: 8px;
   left: 50%;
-  transform: translateX(-50%); /* centra a caixa na horizontal */
-  z-index: 10;                 /* fica à frente do canvas */
+  transform: translateX(-50%);
+  z-index: 10;
   padding: 4px 10px;
   background: rgba(0, 0, 0, 0.5);
   color: #ffffff;

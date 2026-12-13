@@ -1,6 +1,4 @@
-// Código do projeto que estava dentro de index.html (passou para este ficheiro).
 
-// ---- bloco 1 (antes no <head>) ----
 function changeLightColor() {
   var light = document.querySelector("#dynamicLight");
   var colors = [
@@ -25,11 +23,10 @@ document.addEventListener("DOMContentLoaded", () => {
     box.addEventListener("click", () => {
       count++;
       counterText.setAttribute("value", "Pontos: " + count);
-      box.setAttribute("visible", "false"); // Faz a caixa desaparecer
+      box.setAttribute("visible", "false");
     });
   });
 });
-// Espera a cena carregar para começar a mudar as cores
 document.addEventListener("DOMContentLoaded", () => {
   changeLightColor();
 });

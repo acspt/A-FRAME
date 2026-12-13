@@ -16,7 +16,6 @@
         <a-asset-item id="gem" src="assets/rupee/rupee.glb"></a-asset-item>
       </a-assets>
 
-      <!-- Player. -->
       <a-entity id="rig"
                 movement-controls="constrainToNavMesh: true;
                                    controls: checkpoint, gamepad, trackpad, keyboard, nipple;"
@@ -28,7 +27,6 @@
         </a-entity>
       </a-entity>
 
-      <!-- Teleport gems. -->
       <a-entity id="wall-gem"
                 checkpoint="offset: 0 -0.8 0;"
                 position="-9 7 -6"
@@ -48,21 +46,18 @@
         <a-light not-mobile type="point" intensity="0.5" color="#33FF66" distance="2" position="0.5 -0.25 0"></a-light>
       </a-entity>
 
-      <!-- Nav mesh. -->
       <a-entity nav-mesh
                 normal-material
                 visible="false"
                 position="0 0 20"
                 gltf-model="#navmesh"></a-entity>
 
-      <!-- Scene. -->
       <a-entity position="0 0 20"
                 scale="3 3 3"
                 gltf-model="#castle">
       </a-entity>
     </a-scene>
 
-    <!-- scripts do projeto, carregados no fim da página -->
     <script src="scripts.js"></script>
   </body>
 </html>

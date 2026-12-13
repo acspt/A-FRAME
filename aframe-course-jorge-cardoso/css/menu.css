@@ -36,7 +36,7 @@ ol.menu li {
   display: inline-block;
 
   margin: 5px 10px;
-  background-color: #d0e9f1; /* #f2f2f2;*/
+  background-color: #d0e9f1;
   flex-grow: 1;
   text-align: center;
 }
@@ -50,7 +50,6 @@ ol.menu a {
 ol.menu:first-of-type li:first-of-type,
 ol.menu:first-of-type li:nth-last-child(2),
 ol.menu:first-of-type li:last-of-type {
-  /*display: inline-block;*/
   background-color: #f2f2f2;
 }
 

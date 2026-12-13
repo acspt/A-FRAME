@@ -4,14 +4,14 @@ body {
   align-items: center;
   height: 100vh;
   margin: 0;
-  background-color: #282c34; /* Optional: Background color for better visibility */
+  background-color: #282c34;
 }
 
 #start-screen {
   position: relative;
-  width: 300px; /* Adjust as needed */
-  height: 200px; /* Adjust as needed */
-  background-color: #000; /* Placeholder for video thumbnail */
+  width: 300px;
+  height: 200px;
+  background-color: #000;
   border: 1px solid #ccc;
   display: flex;
   flex-direction: column;

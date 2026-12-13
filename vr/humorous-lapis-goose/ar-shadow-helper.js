@@ -1,4 +1,3 @@
-/* global AFRAME, THREE */
 
 
 (function () {
@@ -12,25 +11,19 @@ const planeVector = new THREE.Vector3();
 const tempVector = new THREE.Vector3();
 
 function distanceOfPointFromPlane(positionOnPlane, planeNormal, p1) {
-  // the d value in the plane equation a*x + b*y + c*z=d
 	const d = planeNormal.dot(positionOnPlane);
 
-	// distance of point from plane
 	return (d - planeNormal.dot(p1))/planeNormal.length();
 }
 
 function nearestPointInPlane(positionOnPlane, planeNormal, p1, out) {
   const t = distanceOfPointFromPlane(positionOnPlane, planeNormal, p1);
-	// closest point on the plane
 	out.copy(planeNormal);
 	out.multiplyScalar(t);
 	out.add(p1);
 	return out;
 }
   
-/**
-It also attatches itself to objects and resizes and positions itself to get the most shadow
-*/
 AFRAME.registerComponent('ar-shadow-helper', {
   schema: {
     target: {
@@ -62,11 +55,9 @@ AFRAME.registerComponent('ar-shadow-helper', {
     });
 
     this.el.sceneEl.addEventListener('ar-hit-test-select-start', function () {
-      // self.el.object3D.visible = false;
     });
 
     this.el.sceneEl.addEventListener('ar-hit-test-select', function () {
-      // self.el.object3D.visible = true;
     });
   },
   tick: function () {
@@ -75,7 +66,6 @@ AFRAME.registerComponent('ar-shadow-helper', {
     const border = this.data.border;
     const borderWidth = tempVector.set(0,0,0);
     
-    // Match the size and rotation of the object
     if (this.data.target) {
       bbox.setFromObject(this.data.target.object3D);
       bbox.getSize(obj.scale);
@@ -85,7 +75,6 @@ AFRAME.registerComponent('ar-shadow-helper', {
       obj.quaternion.copy(this.data.target.object3D.quaternion);
     }
     
-    // Adjust the plane to get the most shadow
     if (this.data.light) {
       const light = this.data.light;
       const shadow = light.components.light.light.shadow;

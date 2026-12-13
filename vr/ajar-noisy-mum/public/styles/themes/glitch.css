@@ -1,11 +1,4 @@
-/******************************************************************************
-TIP: Glitch theme displays list of links from settings.json links array
 
-Edit / copy or create your own CSS file in public/styles/themes
-Select your chosen CSS by adding the theme name (e.g. glitch) in settings.json
-******************************************************************************/
-
-/* Fonts */
 @font-face {
   font-family: HK Grotesk;
   src: url("../../../assets/HKGrotesk-Regular.otf")

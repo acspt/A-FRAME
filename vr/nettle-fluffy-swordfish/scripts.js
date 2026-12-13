@@ -1,9 +1,4 @@
-// Código do projeto que estava dentro de index.html (passou para este ficheiro).
 
-// ---- bloco 1 (antes no <head>) ----
-/**
- * Basic emissive effect.
- */
 AFRAME.registerComponent('glow', {
   schema: {
     color: {default: '#ffffff', type: 'color'},
@@ -25,9 +20,6 @@ AFRAME.registerComponent('glow', {
   }
 });
 
-/**
- * Simple spin-and-levitate animation.
- */
 AFRAME.registerComponent('levitate', {
   tick: function (t, dt) {
     var mesh = this.el.getObject3D('mesh');
@@ -37,9 +29,6 @@ AFRAME.registerComponent('levitate', {
   }
 });
 
-/**
- * Removes current element if on a mobile device.
- */
 AFRAME.registerComponent('not-mobile',  {
   init: function () {
     var el = this.el;

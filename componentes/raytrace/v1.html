@@ -3,14 +3,8 @@
   <head>
     <meta charset="utf-8">
     <title>Raytrace: A-Frame Registry</title>
-    <!--
-      Componente "Raytrace" do A-Frame Registry (https://aframe.io/aframe-registry/)
-      Superfícies desenhadas com raytracing num shader GLSL.
-      A caixa mostra uma bolha 3D calculada no shader (como uma janela para outro mundo).
-    -->
     <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
     <script src="https://unpkg.com/aframe-raytrace-component@1.1.2/dist/aframe-raytrace-component.min.js"></script>
-    <!-- Shader GLSL usado pelo raytrace (copiado do exemplo oficial do componente) -->
   <script id="blob-fs" type="x-shader/x-fragment">
       
       precision mediump float;
@@ -120,7 +114,6 @@
   </head>
   <body>
     <a-scene>
-      <!-- raytrace: o shader (em GLSL, no script blob-fs acima) desenha o interior da caixa -->
       <a-box position="0 1.6 -2" raytrace="shader: #blob-fs; backside: true"
              animation="property: rotation; to: 0 360 0; dur: 10000; easing: linear; loop: true"></a-box>
       <a-plane rotation="-90 0 0" width="10" height="10" color="#345"></a-plane>

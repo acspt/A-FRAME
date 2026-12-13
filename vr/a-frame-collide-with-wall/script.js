@@ -17,7 +17,6 @@ AFRAME.registerComponent("movement", {
     }
   },
   reverseDirection: function () {
-    // this.direction.negate();
     this.data.speed = -this.data.speed;
     setTimeout(() => {
       this.data.speed = -this.data.speed;

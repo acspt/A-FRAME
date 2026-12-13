@@ -3,7 +3,6 @@ import settings from "../settings.json";
 import { SVGs } from "./social-svgs";
 
 function renderSocial(platform) {
-  // Check that this platform exists
   if (settings.social[platform.name]) {
     return html`
       <a

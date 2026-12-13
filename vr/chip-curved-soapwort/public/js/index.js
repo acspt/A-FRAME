@@ -1,14 +1,5 @@
-/* global AFRAME, THREE */
 
-// Componente material-displacement: troca o material da entidade por um
-// THREE.ShaderMaterial que deforma a superfície com uma função de ruído.
-//
-// Antes, o servidor Node (server.js) juntava este código com os ficheiros
-// shaders/vertex.glsl e shaders/fragment.glsl sempre que a página era pedida.
-// Agora os dois shaders estão escritos aqui como texto, já com a função de
-// ruído pnoise3 (da biblioteca glsl-noise), e a página funciona sem servidor.
 
-// vertex shader: desloca cada vértice ao longo da normal, com ruído que muda com o tempo
 const vertexShader = `
 #define GLSLIFY 1
 //
@@ -153,7 +144,6 @@ void main() {
 }
 `;
 
-// fragment shader: pinta cada ponto de cinzento, conforme o ruído calculado no vertex shader
 const fragmentShader = `
 #define GLSLIFY 1
 varying float noise;
@@ -167,9 +157,6 @@ void main() {
 `;
 
 AFRAME.registerComponent('material-displacement', {
-  /**
-   * Creates a new THREE.ShaderMaterial using the two shaders above.
-   */
   init: function () {
     this.material = new THREE.ShaderMaterial({
       uniforms: {time: { value: 0.0 }},
@@ -179,9 +166,6 @@ AFRAME.registerComponent('material-displacement', {
     this.el.addEventListener('model-loaded', () => this.update());
   },
 
-  /**
-   * Apply the material to the current entity.
-   */
   update: function () {
     const mesh = this.el.getObject3D('mesh');
     if (mesh) {
@@ -189,9 +173,6 @@ AFRAME.registerComponent('material-displacement', {
     }
   },
 
-  /**
-   * On each frame, update the 'time' uniform in the shaders.
-   */
   tick: function (t) {
     this.material.uniforms.time.value = t / 1000;
   }

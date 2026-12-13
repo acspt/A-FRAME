@@ -1,4 +1,3 @@
-/* global AFRAME */
 AFRAME.registerComponent('info-message', {
   schema: {
     htmlSrc: {type: 'selector'},
@@ -84,13 +83,11 @@ AFRAME.registerComponent('info-message', {
     var infoButton;
     var wrapper;
 
-    // Create elements.
     wrapper = document.createElement('div');
     wrapper.classList.add('a-info-message-container');
     this.infoButton = infoButton = document.createElement('button');
     infoButton.className = 'a-info-message-button';
     infoButton.setAttribute('title', 'Information about this experience');
-    // Insert elements.
     wrapper.appendChild(infoButton);
     infoButton.addEventListener('click', function (evt) {
       onClick();
