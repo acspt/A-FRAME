@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <title>GREENWARE · painel de impacto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; background: #222622; }
+    #estado {
+      position: fixed; left: 12px; right: 12px; top: 12px; z-index: 10;
+      padding: 10px 14px; border-radius: 14px; text-align: center;
+      background: rgba(34,38,34,.88); color: #D8F36A;
+      font: 600 15px Helvetica, Arial, sans-serif;
+    }
+    #modelo {
+      position: fixed; left: 12px; right: 12px; top: 62px; z-index: 10;
+      padding: 8px 14px; border-radius: 14px; text-align: center;
+      background: rgba(34,38,34,.88); color: #E9E8DF;
+      font: 600 13px Helvetica, Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="estado">⏳ A carregar…</div>
+  <div id="modelo">📦 Modelo: a carregar…</div>
+
+  <a-scene mindar-image="imageTargetSrc: ./targets.mind; uiLoading: no; uiScanning: no; uiError: no;"
+           color-space="sRGB"
+           renderer="colorManagement: true, physicallyCorrectLights"
+           vr-mode-ui="enabled: false"
+           device-orientation-permission-ui="enabled: false">
+
+    <a-assets timeout="15000">
+      <a-asset-item id="icones" src="ICONS.glb"></a-asset-item>
+    </a-assets>
+
+    <a-light type="ambient" intensity="1.4"></a-light>
+    <a-light type="directional" intensity="0.8" position="1 2 3"></a-light>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+    <!-- A TAG. Tudo o que está lá dentro fica colado a ela (1 unidade = largura da imagem). -->
+   
+      <!-- TESTE (apaga depois): moldura lima = contorno da tag; cubo rosa = centro da tag -->
+      <a-plane width="1" height="1" position="0 0 0.01" material="shader: flat; wireframe: true; color: #D8F36A"></a-plane>
+      <a-box width="0.12" height="0.12" depth="0.12" position="0 0 0.1" material="shader: flat; color: #FF2FA0"></a-box>
+
+      <!-- O PAINEL: o ICONS.glb inteiro, PARADO, à volta da tag.
+           scale    = tamanho do painel (maior = painel maior)
+           position = centra o painel na tag. Se mudares o scale, muda a position:
+                      x = 0.255 × scale   |   y = -7.425 × scale   |   z = 0.05
+           cartoes  = fundo claro atrás de cada bloco, para o texto escuro ler-se sobre a câmera -->
+      <a-entity gltf-model="#icones"
+                position="0.0455 -1.324 0.05"
+                scale="0.1783 0.1783 0.1783"
+                painel-ar="cartoes: true"></a-entity>
+
+   </a-scene>
+
+  <script>
+    // Componente painel-ar:
+    //  1) carrega o ICONS.glb tal como foi desenhado (4 blocos: ícone + textos)
+    //  2) põe um cartão translúcido atrás de cada bloco (estilo etiqueta do protótipo)
+    //  O tamanho e a posição do painel estão no HTML (scale e position da entidade).
+    AFRAME.registerComponent('painel-ar', {
+      schema: {
+        cartoes: { type: 'boolean', default: true }
+      },
+      init() {
+        this.el.addEventListener('model-loaded', () => {
+          try { this.montar(); }
+          catch (e) { this.el.emit('painel-erro-js', { msg: e.message }); }
+        });
+      },
+      montar() {
+        const THREE = AFRAME.THREE;
+        const raiz = this.el.getObject3D('mesh');
+        if (!raiz) return;
+
+        // os 4 blocos, pelo nome dos objetos no ficheiro
+        const blocos = [
+          ['Icon_Algodao',   'Txt_Algodao', 'Txt_FibraTextil', 'Txt_Peso'],
+          ['Icon_Gota',      'Txt_2500L', 'Txt_ConsumoAgua', 'Txt_Dias'],
+          ['Icon_Ampulheta', 'Txt_Decomposicao', 'Txt_Meses', 'Txt_Ambiente'],
+          ['Icon_Aviso',     'Txt_Impacto', 'Txt_CO', 'Txt_CO_2', 'Txt_Habitante']
+        ];
+
+        raiz.updateWorldMatrix(true, true);
+        const inv = new THREE.Matrix4().copy(raiz.matrixWorld).invert();
+
+        // caixa de um objeto no espaço do próprio ficheiro
+        const caixaDe = (obj) => {
+          const c = new THREE.Box3();
+          obj.traverse(m => {
+            if (!m.isMesh) return;
+            m.geometry.computeBoundingBox();
+            const rel = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld);
+            c.union(m.geometry.boundingBox.clone().applyMatrix4(rel));
+          });
+          return c;
+        };
+
+        const faltam = [], caixas = [];
+        blocos.forEach(nomes => {
+          const c = new THREE.Box3();
+          nomes.forEach(n => {
+            const o = raiz.getObjectByName(n);
+            if (!o) { faltam.push(n); return; }
+            c.union(caixaDe(o));
+          });
+          if (!c.isEmpty()) caixas.push(c);
+        });
+        if (faltam.length) this.el.emit('painel-erro', { faltam });
+
+        // textos sem iluminação: ficam com a cor exata do design (quase preto)
+        raiz.traverse(m => {
+          if (m.isMesh && m.name.startsWith('Txt_')) {
+            m.material = new THREE.MeshBasicMaterial({ color: m.material.color.clone() });
+          }
+        });
+        if (!caixas.length) return;
+
+        const pad = 0.5;   // margem dentro de cada cartão (unidades do ficheiro)
+        caixas.forEach(c => { c.min.x -= pad; c.min.y -= pad; c.max.x += pad; c.max.y += pad; });
+
+        // cartões translúcidos (moldura floresta + miolo off-white)
+        if (this.data.cartoes) {
+          const arredondado = (w, h, r) => {
+            const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
+            s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
+            s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
+            s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
+            return new THREE.ShapeGeometry(s);
+          };
+          caixas.forEach(c => {
+            const w = c.max.x - c.min.x, h = c.max.y - c.min.y;
+            const cx = (c.min.x + c.max.x) / 2, cy = (c.min.y + c.max.y) / 2;
+            const borda = new THREE.Mesh(arredondado(w + 0.18, h + 0.18, 0.55),
+              new THREE.MeshBasicMaterial({ color: 0x2E4A37, transparent: true, opacity: 0.92, depthWrite: false }));
+            const miolo = new THREE.Mesh(arredondado(w, h, 0.5),
+              new THREE.MeshBasicMaterial({ color: 0xE9E8DF, transparent: true, opacity: 0.9, depthWrite: false }));
+            borda.position.set(cx, cy, -0.2); miolo.position.set(cx, cy, -0.15);   // logo atrás do texto
+            borda.renderOrder = 1; miolo.renderOrder = 2;
+            raiz.add(borda); raiz.add(miolo);
+          });
+        }
+
+        this.el.emit('painel-pronto', { cartoes: this.data.cartoes ? caixas.length : 0 });
+      }
+    });
+
+    // ---------- faixas de estado ----------
+    const estado = document.getElementById('estado');   // câmera e tag
+    const modelo = document.getElementById('modelo');   // modelo 3D (fica sempre visível)
+    const cena = document.querySelector('a-scene');
+    const tag = document.getElementById('tag');
+    const painel = document.querySelector('[painel-ar]');
+
+    // 1) o ficheiro existe na pasta? (se não, diz o erro exato)
+    fetch('ICONS.glb', { method: 'HEAD' })
+      .then(r => { if (!r.ok) modelo.textContent = '❌ ICONS.glb não encontrado (erro ' + r.status + '). Tem de estar na mesma pasta do index.html, com este nome exato.'; })
+      .catch(() => { modelo.textContent = '❌ Não consegui pedir o ICONS.glb.'; });
+
+    // 2) o modelo carregou e foi montado?
+    painel.addEventListener('model-loaded', () => { modelo.textContent = '📦 Modelo carregado, a montar o painel…'; });
+    painel.addEventListener('model-error',  () => { modelo.textContent = '❌ O ICONS.glb não abriu (ficheiro em falta ou danificado).'; });
+    painel.addEventListener('painel-pronto', (e) => { modelo.textContent = '✅ Painel montado (' + e.detail.cartoes + ' cartões)'; });
+    painel.addEventListener('painel-erro', (e) => { modelo.textContent = '⚠️ Não encontrei no ficheiro: ' + e.detail.faltam.join(', '); });
+    painel.addEventListener('painel-erro-js', (e) => { modelo.textContent = '⚠️ Erro ao montar o painel: ' + e.detail.msg; });
+
+    // 3) câmera e tag
+    cena.addEventListener('arReady', () => { estado.textContent = '🌿 Aponta a câmera para a imagem'; });
+    cena.addEventListener('arError', () => {
+      estado.textContent = '⚠️ Erro ao arrancar a câmera/tracking. Verifica o targets.mind e a permissão da câmera.';
+    });
+    tag.addEventListener('targetFound', () => { estado.textContent = '✅ Tag detetada!'; });
+    tag.addEventListener('targetLost',  () => { estado.textContent = '🔍 Tag perdida, aponta de novo'; });
+  </script>
+</body>
+</html>
